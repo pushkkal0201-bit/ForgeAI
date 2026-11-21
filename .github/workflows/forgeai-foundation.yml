@@ -31,6 +31,8 @@ jobs:
         run: npm run forgeai:check
       - name: Install
         run: corepack pnpm install --frozen-lockfile
+      - name: ForgeGraph unit tests
+        run: npm run forgegraph:test
       - name: Build
         run: npm run build
       - name: Typecheck

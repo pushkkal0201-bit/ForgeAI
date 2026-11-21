@@ -38,4 +38,5 @@ test('source license and attribution are preserved', () => {
 test('planned features are not misrepresented as shipped', () => {
   assert.match(read('docs/forgeai/roadmap.md'), /ForgeGraph/);
   assert.match(read('README.md'), /Planned/);
+  assert.match(read('docs/forgeai/forgegraph.md'), /ForgeGraph/);
 });
