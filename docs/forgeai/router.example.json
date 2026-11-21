@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "task": {
+    "id": "debug-auth",
+    "kind": "debug",
+    "sensitivity": "confidential",
+    "estimatedInputTokens": 2500,
+    "estimatedOutputTokens": 1200,
+    "requiredCapabilities": [
+      "code"
+    ],
+    "maxCostUsd": 0.025,
+    "maxLatencyMs": 4000
+  },
+  "models": [
+    {
+      "id": "demo-local",
+      "provider": "example-local-runtime",
+      "locality": "local",
+      "contextTokens": 8192,
+      "capabilities": [
+        "code"
+      ],
+      "pricing": {
+        "inputPerMillionUsd": 0,
+        "outputPerMillionUsd": 0
+      },
+      "estimatedLatencyMs": 1500,
+      "qualityByTask": {
+        "debug": {
+          "successRate": 0.65,
+          "samples": 20,
+          "evidence": "synthetic:local-fixture"
+        }
+      }
+    },
+    {
+      "id": "demo-cloud",
+      "provider": "example-cloud-api",
+      "locality": "remote",
+      "contextTokens": 128000,
+      "capabilities": [
+        "code",
+        "tool-use"
+      ],
+      "pricing": {
+        "inputPerMillionUsd": 2,
+        "outputPerMillionUsd": 8
+      },
+      "estimatedLatencyMs": 1000,
+      "qualityByTask": {
+        "debug": {
+          "successRate": 0.9,
+          "samples": 20,
+          "evidence": "synthetic:cloud-fixture"
+        }
+      }
+    }
+  ],
+  "policy": {
+    "allowRemoteForSensitive": false,
+    "requireQualityEvidence": true,
+    "weights": {
+      "quality": 0.6,
+      "cost": 0.25,
+      "latency": 0.15
+    }
+  }
+}

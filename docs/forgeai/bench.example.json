@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "suite": "synthetic-demonstration",
+  "synthetic": true,
+  "datasetRef": "synthetic:docs/forgeai/bench.example.json",
+  "baseline": "baseline",
+  "candidate": "candidate",
+  "tasks": [
+    {
+      "id": "task-auth",
+      "repository": "example/repo",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "task-cache",
+      "repository": "example/repo",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "runs": [
+    {
+      "taskId": "task-auth",
+      "contender": "baseline",
+      "evidenceRef": "synthetic:task-auth:baseline",
+      "costUsd": 0.015,
+      "durationMs": 1000,
+      "inputTokens": 1000,
+      "outputTokens": 400,
+      "checks": [
+        {
+          "name": "acceptance-check",
+          "kind": "acceptance",
+          "exitCode": 0
+        },
+        {
+          "name": "regression-check",
+          "kind": "regression",
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "taskId": "task-auth",
+      "contender": "candidate",
+      "evidenceRef": "synthetic:task-auth:candidate",
+      "costUsd": 0.025,
+      "durationMs": 900,
+      "inputTokens": 1200,
+      "outputTokens": 500,
+      "checks": [
+        {
+          "name": "acceptance-check",
+          "kind": "acceptance",
+          "exitCode": 0
+        },
+        {
+          "name": "regression-check",
+          "kind": "regression",
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "taskId": "task-cache",
+      "contender": "baseline",
+      "evidenceRef": "synthetic:task-cache:baseline",
+      "costUsd": 0.015,
+      "durationMs": 1000,
+      "inputTokens": 1000,
+      "outputTokens": 400,
+      "checks": [
+        {
+          "name": "acceptance-check",
+          "kind": "acceptance",
+          "exitCode": 1
+        },
+        {
+          "name": "regression-check",
+          "kind": "regression",
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "taskId": "task-cache",
+      "contender": "candidate",
+      "evidenceRef": "synthetic:task-cache:candidate",
+      "costUsd": 0.025,
+      "durationMs": 900,
+      "inputTokens": 1200,
+      "outputTokens": 500,
+      "checks": [
+        {
+          "name": "acceptance-check",
+          "kind": "acceptance",
+          "exitCode": 0
+        },
+        {
+          "name": "regression-check",
+          "kind": "regression",
+          "exitCode": 0
+        }
+      ]
+    }
+  ]
+}
