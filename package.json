@@ -56,6 +56,7 @@
     "forgerouter:test": "node --test packages/core/forgerouter/index.test.mjs",
     "forgebench": "node packages/core/forgebench/cli.mjs",
     "forgebench:test": "node --test packages/core/forgebench/index.test.mjs",
+    "p3:smoke": "node --test scripts/p3-smoke.test.mjs",
     "dev": "node scripts/dev.js",
     "dev:daemon": "node scripts/daemon-dev.js",
     "dev:managed-agent-web": "npm --workspace packages/web-shell run dev -- --port 5174",

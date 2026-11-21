@@ -1,0 +1,45 @@
+name: ForgeAI P3 Smoke
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/core/forgerouter/**'
+      - 'packages/core/forgebench/**'
+      - 'docs/forgeai/router.example.json'
+      - 'docs/forgeai/bench.example.json'
+      - 'scripts/p3-smoke.test.mjs'
+      - 'package.json'
+      - '.github/workflows/forgeai-p3-smoke.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-p3:
+    name: Offline routing and benchmark tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: ForgeRouter
+        run: npm run forgerouter:test
+      - name: ForgeBench
+        run: npm run forgebench:test
+      - name: End-to-end synthetic fixtures
+        run: npm run p3:smoke
+      - name: CLI smoke
+        run: |
+          npm run forgerouter -- docs/forgeai/router.example.json --json
+          npm run forgebench -- docs/forgeai/bench.example.json --json --require-complete
