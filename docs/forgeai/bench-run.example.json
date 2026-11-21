@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "suite": "preview-only-replace-pinned-inputs",
+  "datasetRef": "example:replace-before-execution",
+  "repository": ".",
+  "image": "node@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "baseline": "foundation",
+  "candidate": "forgeai",
+  "tasks": [
+    {
+      "id": "example-task",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "revisions": {
+        "foundation": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "forgeai": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "checks": [
+        {
+          "name": "unit",
+          "kind": "acceptance",
+          "argv": [
+            "node",
+            "--test",
+            "scripts/p3-smoke.test.mjs"
+          ]
+        },
+        {
+          "name": "regression",
+          "kind": "regression",
+          "argv": [
+            "node",
+            "--test",
+            "packages/core/forgerouter/runtime.test.mjs"
+          ]
+        }
+      ]
+    }
+  ]
+}
