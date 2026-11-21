@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 660" width="1440" height="660" role="img" aria-labelledby="title description">
+<title id="title">ForgeVerify conceptual report</title><desc id="description">Illustrative verification evidence model with passed, not run and unverified statuses.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#101d35"/></linearGradient>
+<pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#3c688c" stroke-opacity=".14"/></pattern>
+<marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6eddf0"/></marker></defs>
+<rect width="1440" height="660" fill="url(#bg)" rx="25"/><rect width="1440" height="660" fill="url(#grid)" rx="25"/>
+<text x="62" y="75" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="36" font-weight="800" fill="#f4fbff" >VERIFICATION IS AN EVIDENCE CONTRACT</text>
+<text x="62" y="111" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="480" fill="#a7cbdc" >Illustrative outcome model — no test results shown here are from a real execution</text>
+<rect x="62" y="156" width="845" height="439" rx="20" fill="#0e243a" stroke="#2e5c7c" stroke-width="1.5"/>
+<text x="91" y="201" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="800" fill="#b2d1e2" >CHECK / REQUIREMENT</text>
+<text x="675" y="201" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="800" fill="#b2d1e2" >OUTCOME</text>
+<rect x="83" y="216" width="802" height="75" rx="12" fill="#142c45" stroke="#315476" stroke-width="1.5"/>
+<text x="106" y="247" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="800" fill="#80e7ba" >01</text>
+<text x="158" y="244" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="680" fill="#f3faff" >Types accepted</text>
+<text x="158" y="270" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="500" fill="#9bbfd2" >typecheck</text>
+<rect x="669" y="236" width="193" height="38" rx="18" fill="#194a3e" stroke="#80e7ba" stroke-width="1.5"/>
+<text x="765" y="262" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="800" fill="#80e7ba" text-anchor="middle">PASSED</text>
+<rect x="83" y="299" width="802" height="75" rx="12" fill="#142c45" stroke="#315476" stroke-width="1.5"/>
+<text x="106" y="330" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="800" fill="#80e7ba" >02</text>
+<text x="158" y="327" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="680" fill="#f3faff" >Unit behavior</text>
+<text x="158" y="353" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="500" fill="#9bbfd2" >unit test</text>
+<rect x="669" y="319" width="193" height="38" rx="18" fill="#194a3e" stroke="#80e7ba" stroke-width="1.5"/>
+<text x="765" y="345" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="800" fill="#80e7ba" text-anchor="middle">PASSED</text>
+<rect x="83" y="382" width="802" height="75" rx="12" fill="#142c45" stroke="#315476" stroke-width="1.5"/>
+<text x="106" y="413" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="800" fill="#f1cb83" >03</text>
+<text x="158" y="410" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="680" fill="#f3faff" >Service contract</text>
+<text x="158" y="436" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="500" fill="#9bbfd2" >external integration</text>
+<rect x="669" y="402" width="193" height="38" rx="18" fill="#584521" stroke="#f1cb83" stroke-width="1.5"/>
+<text x="765" y="428" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="800" fill="#f1cb83" text-anchor="middle">NOT RUN</text>
+<rect x="83" y="465" width="802" height="75" rx="12" fill="#142c45" stroke="#315476" stroke-width="1.5"/>
+<text x="106" y="496" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="800" fill="#c3b3f4" >04</text>
+<text x="158" y="493" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="680" fill="#f3faff" >Cloud provider</text>
+<text x="158" y="519" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="500" fill="#9bbfd2" >credentials unavailable</text>
+<rect x="669" y="485" width="193" height="38" rx="18" fill="#3b315f" stroke="#c3b3f4" stroke-width="1.5"/>
+<text x="765" y="511" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="800" fill="#c3b3f4" text-anchor="middle">UNVERIFIED</text>
+<rect x="936" y="156" width="433" height="439" rx="20" fill="#13283f" stroke="#376a85" stroke-width="1.5"/>
+<text x="970" y="202" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#82e7c4" >EVIDENCE FIELDS</text>
+<text x="970" y="252" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="640" fill="#90c0d5" >check_id</text>
+<text x="1170" y="252" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="670" fill="#eefbff" >unit_tests</text>
+<text x="970" y="306" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="640" fill="#90c0d5" >exit_code</text>
+<text x="1170" y="306" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="670" fill="#eefbff" >0</text>
+<text x="970" y="360" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="640" fill="#90c0d5" >duration_ms</text>
+<text x="1170" y="360" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="670" fill="#eefbff" >recorded</text>
+<text x="970" y="414" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="640" fill="#90c0d5" >stdout / stderr</text>
+<text x="1170" y="414" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="670" fill="#eefbff" >bounded</text>
+<text x="970" y="468" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="640" fill="#90c0d5" >requirements</text>
+<text x="1170" y="468" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="670" fill="#eefbff" >linked</text>
+<text x="970" y="551" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="800" fill="#8be9bc" >Skipped ≠ successful</text>
+<text x="90" y="635" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" fill="#a9cbdc" >A check is verifiable only from the executed command and its recorded result.</text><rect x="1" y="1" width="1438" height="658" rx="24" fill="none" stroke="#315a79" stroke-width="2"/></svg>
