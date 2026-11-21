@@ -10,6 +10,7 @@ on:
       - 'docs/forgeai/bench.example.json'
       - 'scripts/p3-smoke.test.mjs'
       - 'package.json'
+      - 'docs/forgeai/bench-run.example.json'
       - '.github/workflows/forgeai-p3-smoke.yml'
   pull_request:
     branches: [main]
@@ -37,8 +38,16 @@ jobs:
         run: npm run forgerouter:test
       - name: ForgeBench
         run: npm run forgebench:test
+      - name: Router runtime guard tests
+        run: npm run forgerouter:runtime-test
+      - name: Bench runner safety tests
+        run: npm run forgebench:runner-test
       - name: End-to-end synthetic fixtures
         run: npm run p3:smoke
+      - name: Launch and benchmark previews (no execution)
+        run: |
+          npm run forgerouter:launch -- --config docs/forgeai/router.example.json
+          npm run forgebench:run -- docs/forgeai/bench-run.example.json
       - name: CLI smoke
         run: |
           npm run forgerouter -- docs/forgeai/router.example.json --json

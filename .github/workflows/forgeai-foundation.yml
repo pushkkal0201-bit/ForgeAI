@@ -41,6 +41,10 @@ jobs:
         run: npm run forgerouter:test
       - name: ForgeBench unit tests
         run: npm run forgebench:test
+      - name: Guarded live launcher unit tests
+        run: npm run forgerouter:runtime-test
+      - name: Pinned Docker runner plan tests
+        run: npm run forgebench:runner-test
       - name: Build
         run: npm run build
       - name: Typecheck
