@@ -327,7 +327,6 @@ npm run forgerouter:test
 npm run forgerouter:runtime-test
 npm run forgebench:test
 npm run forgebench:runner-test
-npm run p3:smoke
 
 npm run build
 npm run typecheck
