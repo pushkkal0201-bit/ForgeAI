@@ -33,6 +33,8 @@ jobs:
         run: corepack enable
       - name: Identity checks
         run: npm run forgeai:check
+      - name: Upstream source-parity checks
+        run: node --test scripts/forgeai-upstream-parity.test.mjs
       - name: Install
         run: corepack pnpm install --frozen-lockfile
       - name: ForgeGraph unit tests
