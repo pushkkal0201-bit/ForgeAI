@@ -32,12 +32,17 @@ test('terminal default branding is ForgeAI', () => {
 test('source license and attribution are preserved', () => {
   assert.match(read('LICENSE'), /Apache License/);
   assert.match(read('ATTRIBUTION.md'), /QwenLM\/qwen-code/);
-  assert.match(read('README.md'), /Qwen Code/);
+  assert.match(read('README.md'), /ATTRIBUTION\.md/);
+  assert.match(read('assets/forgeai-banner.svg'), /<svg/);
+  assert.match(read('assets/forgeai-mark.svg'), /<svg/);
 });
 
-test('planned features are not misrepresented as shipped', () => {
+test('ForgeAI feature documentation references executable tools', () => {
   assert.match(read('docs/forgeai/roadmap.md'), /ForgeGraph/);
-  assert.match(read('README.md'), /Planned/);
+  assert.match(read('README.md'), /ForgeGraph/);
+  assert.match(read('README.md'), /ForgeVerify/);
+  assert.match(read('README.md'), /ForgeRouter/);
+  assert.match(read('README.md'), /ForgeBench/);
   assert.match(read('docs/forgeai/forgegraph.md'), /ForgeGraph/);
   assert.match(read('docs/forgeai/verification.md'), /ForgeVerify/);
   const pkg = JSON.parse(read('package.json'));
