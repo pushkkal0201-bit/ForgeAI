@@ -43,7 +43,7 @@ export function validateRunPlan(plan) {
     const names = new Set();
     const kinds = new Set();
     for (const check of task.checks) {
-      if (!check || typeof check.name !== 'string' || !check.name.trim() ||
+      if (!check || !ID.test(check.name ?? '') ||
           names.has(check.name) || !['acceptance', 'regression'].includes(check.kind) ||
           !Array.isArray(check.argv) || check.argv.length < 1 ||
           check.argv.length > 32 ||
@@ -75,7 +75,8 @@ export function dockerArgs(image, checkout, check, containerName) {
     '--network', 'none', '--read-only',
     '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
     '--pids-limit', '128', '--memory', '2g', '--cpus', '2',
-    '--user', '1000:1000',
+    '--user', String(typeof process.getuid === 'function' ? process.getuid() : 1000) + ':' +
+      String(typeof process.getgid === 'function' ? process.getgid() : 1000),
     '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,size=128m',
     '--mount', 'type=bind,source=' + checkout + ',target=/workspace',
     '--workdir', '/workspace',
