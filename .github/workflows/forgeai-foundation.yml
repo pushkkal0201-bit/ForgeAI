@@ -33,6 +33,10 @@ jobs:
         run: corepack pnpm install --frozen-lockfile
       - name: ForgeGraph unit tests
         run: npm run forgegraph:test
+      - name: ForgeImpact unit tests
+        run: npm run forgeimpact:test
+      - name: ForgeVerify unit tests
+        run: npm run forgeverify:test
       - name: Build
         run: npm run build
       - name: Typecheck

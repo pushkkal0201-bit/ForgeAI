@@ -28,7 +28,17 @@ The implemented scope is narrower than the planned GraphRAG architecture. See th
 
 ## P2: ForgeImpact and ForgeVerify
 
-Diff impact analysis and evidence-backed validation with requirements-to-check links.
+- [x] Implement tracked changed-file detection and explicit change lists
+- [x] Derive transitive import dependents and relevant indexed tests
+- [x] Add explicit verification manifests with no-shell execution
+- [x] Record bounded stdout/stderr, exit codes, durations, and requirement statuses
+- [x] Add P2 unit tests, CLI scripts, docs and CI steps
+- [ ] Confirm green P2 checks in GitHub Actions
+- [ ] Integrate impact and verify steps into permission-scoped agent planning
+- [ ] Add diff-hunk/symbol-aware change analysis and test selection beyond imports
+- [ ] Add sandboxed execution, signed artifacts, and automated safe rollback
+
+The current P2 modules are **developer-invoked tools**, not yet a fully autonomous patch-verification system. See [verification guide](verification.md).
 
 **Acceptance criteria:** Distinguish actual check results from AI opinions, trace affected code and identify regressions on reproducible tests.
 

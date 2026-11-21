@@ -18,7 +18,7 @@ An AI coding assistant designed to evolve into a repository-aware, verification-
 
 ForgeAI is an independently maintained AI coding-assistant project focused on **deep repository context, reviewable changes, automated validation, and developer control**.
 
-The current codebase uses a substantial existing open-source coding-agent foundation. Existing capabilities are usable as building blocks, while ForgeAI-specific intelligence modules are being designed and developed separately. **ForgeGraph now has an initial local CLI implementation.** Other ForgeAI-specific intelligence modules remain planned.
+The current codebase uses a substantial existing open-source coding-agent foundation. Existing capabilities are usable as building blocks, while ForgeAI-specific intelligence modules are being designed and developed separately. **ForgeGraph, ForgeImpact and ForgeVerify now have initial local CLI implementations.** GraphRAG, advanced code-impact inference and autonomous verification integration remain future work.
 
 ## Built-in foundation capabilities
 
@@ -39,8 +39,8 @@ Some foundation features are experimental, require configuration, or depend on e
 | Component | Role | Status |
 | --- | --- | --- |
 | **ForgeGraph** | TypeScript/JavaScript symbol and relative-import index with impact queries | Initial implementation |
-| **ForgeImpact** | Predict affected files, APIs and tests before changing code | Planned |
-| **ForgeVerify** | Evidence-backed tests, verification reports and regression checks | Planned |
+| **ForgeImpact** | Git changed-file detection, reverse import dependencies and related indexed tests | Initial implementation |
+| **ForgeVerify** | Explicit check manifests, real process results and requirement evidence | Initial implementation |
 | **ForgeRouter** | Policy-aware model selection and cost optimization | Planned |
 | **ForgeBench** | Reproducible engineering task evaluations and comparisons | Planned |
 | **ForgeStudio** | Engineering dashboard for agent traces and reviewable results | Planned |
@@ -51,9 +51,9 @@ Some foundation features are experimental, require configuration, or depend on e
 flowchart TD
     A["Developer request"] --> B["Plan and scope"]
     B --> C["ForgeGraph: repository index (initial)"]
-    C --> D["ForgeImpact: change scope (planned)"]
+    C --> D["ForgeImpact: static dependency scope (initial)"]
     D --> E["Existing coding-agent runtime"]
-    E --> F["ForgeVerify: actual tests and evidence (planned)"]
+    E --> F["ForgeVerify: user-approved checks (initial)"]
     F --> G["Reviewed patch for developer approval"]
 ~~~
 
@@ -72,6 +72,8 @@ corepack pnpm install --frozen-lockfile
 
 npm run forgeai:check
 npm run forgegraph:test
+npm run forgeimpact:test
+npm run forgeverify:test
 npm run build
 npm run typecheck
 npm run forgeai
@@ -106,6 +108,26 @@ npm run forgegraph -- stats . --json
 
 The local cache lives in the gitignored `.forgeai/graph.json`. See the [ForgeGraph guide](docs/forgeai/forgegraph.md).
 
+## ForgeImpact and ForgeVerify
+
+**ForgeImpact** inspects tracked Git changes against the local ForgeGraph import index, reports potential dependents and suggests related indexed tests. It does not prove behavioral impact and will flag unindexed files.
+
+~~~cmd
+npm run forgeimpact -- --base HEAD
+npm run forgeimpact -- --files packages/core/forgegraph/index.mjs --json
+~~~
+
+**ForgeVerify** runs only checks explicitly listed in a trusted JSON manifest without a shell, records actual exit codes and bounded logs, then maps results to requirements. Its local report is saved under `.forgeai/verification-latest.json` by default.
+
+~~~cmd
+npm run forgeverify -- docs/forgeai/checks.example.json
+npm run forgeverify -- docs/forgeai/checks.example.json --json --no-save
+~~~
+
+**Security:** Manifests execute commands under your account, not inside a sandbox; inspect the manifest before running it. Reports may contain sensitive logs and must be reviewed before sharing.
+
+See [ForgeImpact & ForgeVerify](docs/forgeai/verification.md) for the evidence schema, limits and commands.
+
 ## Project structure
 
 ~~~text
@@ -115,6 +137,8 @@ packages/web-shell/            Browser interface
 packages/sdk-*/                Programmatic SDKs
 docs/forgeai/                  ForgeAI architecture, development, roadmap
 packages/core/forgegraph/       ForgeGraph source, CLI and unit tests
+packages/core/forgeimpact/      Static changed-file impact analysis
+packages/core/forgeverify/      Manifest-driven evidence and requirements
 scripts/forgeai-identity.test.mjs     Repository integrity tests
 .github/workflows/forgeai-foundation.yml   Foundation CI workflow
 ~~~

@@ -176,7 +176,11 @@ export async function verifyManifest(manifest, directory = '.') {
       missingChecks: requirement.checks.filter((id) => !checkResults.has(id)),
     };
   });
-  const status = aggregate(requirements.map((r) => r.status));
+  // A failing check may be unlinked accidentally; never report overall success.
+  const status = aggregate([
+    ...requirements.map((r) => r.status),
+    ...checks.map((check) => check.status),
+  ]);
   return {
     schemaVersion: SCHEMA_VERSION,
     root,

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "checks": [
+    {
+      "id": "identity",
+      "command": "node",
+      "args": [
+        "--test",
+        "scripts/forgeai-identity.test.mjs"
+      ],
+      "timeoutMs": 120000
+    },
+    {
+      "id": "graph",
+      "command": "node",
+      "args": [
+        "--test",
+        "packages/core/forgegraph/index.test.mjs"
+      ],
+      "timeoutMs": 120000
+    },
+    {
+      "id": "impact",
+      "command": "node",
+      "args": [
+        "--test",
+        "packages/core/forgeimpact/index.test.mjs"
+      ],
+      "timeoutMs": 120000
+    },
+    {
+      "id": "verification",
+      "command": "node",
+      "args": [
+        "--test",
+        "packages/core/forgeverify/index.test.mjs"
+      ],
+      "timeoutMs": 120000
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REPO_IDENTITY",
+      "description": "Product metadata and attribution are consistent",
+      "checks": [
+        "identity"
+      ]
+    },
+    {
+      "id": "GRAPH_INDEX",
+      "description": "Core repository graph behavior passes deterministic unit tests",
+      "checks": [
+        "graph"
+      ]
+    },
+    {
+      "id": "CHANGE_IMPACT",
+      "description": "Changed-file import impact analysis passes unit tests",
+      "checks": [
+        "impact"
+      ]
+    },
+    {
+      "id": "CHECK_EVIDENCE",
+      "description": "Manifest checks and requirement evidence pass unit tests",
+      "checks": [
+        "verification"
+      ]
+    }
+  ]
+}

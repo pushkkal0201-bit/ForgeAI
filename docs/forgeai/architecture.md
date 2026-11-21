@@ -23,9 +23,9 @@ These components are inherited code; they are not ForgeAI-original implementatio
 
 **ForgeGraph (initial)** is a local TypeScript/JavaScript AST indexer available through `npm run forgegraph -- ...`. It extracts top-level declarations and relative imports, resolves file dependencies, caches unmodified records and supports reverse-impact queries. Call graphs, language-server cross-references, Python, embeddings and Git-history provenance remain future enhancements.
 
-**ForgeImpact** consumes a proposed diff and the graph to identify impacted APIs, importers, and tests. It must distinguish verified references from inferred relationships.
+**ForgeImpact (initial)** takes tracked Git changes or an explicit file list, consumes ForgeGraph's relative-import edges, returns direct/transitive importers and related indexed tests, and flags missing coverage. Public API contracts and semantic call graphs are future enhancements.
 
-**ForgeVerify** consumes requirements, a code diff, and an execution environment. It records test commands, exit codes, logs, timestamps and results as passed, failed, not run, or unable to verify.
+**ForgeVerify (initial)** takes a trusted JSON manifest of explicit executable checks and requirement links; it executes commands without a shell and records real process results. It does not yet automate code edits, evaluate diff correctness or provide a sandbox. It reports passed, failed, not_run and not_verifiable distinctly.
 
 **ForgeRouter** selects models using policy, evaluated task performance, privacy constraints and measured cost. It must require explicit approval before sending private code to external providers.
 
@@ -45,7 +45,7 @@ flowchart LR
   V --> O["Evidence-linked review"]
 ~~~
 
-The initial ForgeGraph index and CLI are implemented. Richer ForgeGraph features, ForgeImpact and ForgeVerify remain **planned**.
+ForgeGraph, ForgeImpact and ForgeVerify have initial developer-invoked implementations. Deeper semantic analysis, automatic planning/tool integration and sandboxed verification remain **planned**.
 
 ## P0 compatibility decisions
 

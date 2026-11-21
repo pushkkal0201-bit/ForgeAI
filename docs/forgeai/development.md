@@ -17,6 +17,8 @@ Node.js 22+ is required. The repository pins a pnpm version in package.json.
 ~~~cmd
 npm run forgeai:check
 npm run forgegraph:test
+npm run forgeimpact:test
+npm run forgeverify:test
 npm run build
 npm run typecheck
 cd packages\cli
@@ -49,6 +51,16 @@ npm run forgegraph -- stats . --json
 ~~~
 
 The local index is cached in `.forgeai/graph.json` and excluded from Git. See [ForgeGraph](forgegraph.md) for limitations.
+
+## ForgeImpact and ForgeVerify
+
+~~~cmd
+npm run forgeimpact -- --base HEAD
+npm run forgeimpact -- --files packages/core/forgegraph/index.mjs --json
+npm run forgeverify -- docs/forgeai/checks.example.json
+~~~
+
+See the [verification guide](verification.md) for the checked-manifest format, evidence statuses, report storage and security considerations. Only run manifests you trust.
 
 ## GitHub Actions
 
