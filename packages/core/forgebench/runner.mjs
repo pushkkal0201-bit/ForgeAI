@@ -169,6 +169,11 @@ export async function runBenchmarkPlan(plan, options = {}) {
     };
   }
 
+  // Never expose a developer worktree to a configured remote Docker daemon.
+  if ((process.env.DOCKER_HOST && !/^(?:unix:\/\/|npipe:\/\/)/.test(process.env.DOCKER_HOST)) ||
+      (process.env.DOCKER_CONTEXT && process.env.DOCKER_CONTEXT !== 'default')) {
+    throw new Error('Remote Docker hosts or custom contexts are not permitted.');
+  }
   const root = await fs.realpath(path.resolve(plan.repository));
   const top = await git(root, ['rev-parse', '--show-toplevel']);
   if (path.resolve(top) !== path.resolve(root)) throw new Error('Repository must be a Git worktree root.');
@@ -243,7 +248,7 @@ export async function runBenchmarkPlan(plan, options = {}) {
   } finally { await fs.rm(temp, { force: true }).catch(() => {}); }
   return {
     executed: true, datasetPath: target,
-    report, observedChecks: taskSnapshots.length,
+    report, observedChecks: taskSnapshots.reduce((n, item) => n + item.checks.length, 0),
     notice: 'Evidence records are locally generated but not independently audited. Docker containers are isolated, not a security boundary for malicious code.',
   };
 }

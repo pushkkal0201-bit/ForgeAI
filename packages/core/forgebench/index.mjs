@@ -178,7 +178,7 @@ export function evaluateBenchmark(dataset) {
       round(candidate.totalCostUsd - baseline.totalCostUsd) : null,
     meanDurationMsDelta: baseline.meanDurationMs !== null && candidate.meanDurationMs !== null ?
       round(candidate.meanDurationMs - baseline.meanDurationMs) : null,
-    winningClaimAllowed: isComplete && dataset.synthetic === false,
+    winningClaimAllowed: false,
     explanation: !isComplete ?
       'Incomplete checks prevent a valid matched-task comparison.' :
       dataset.synthetic ?
