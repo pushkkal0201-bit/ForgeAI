@@ -16,6 +16,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: forgeai-p3-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
