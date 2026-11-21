@@ -43,4 +43,7 @@ test('planned features are not misrepresented as shipped', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.match(pkg.scripts.forgeimpact, /forgeimpact/);
   assert.match(pkg.scripts.forgeverify, /forgeverify/);
+  assert.match(pkg.scripts.forgerouter, /forgerouter/);
+  assert.match(pkg.scripts.forgebench, /forgebench/);
+  assert.match(read("docs/forgeai/model-evaluation.md"), /ForgeRouter/);
 });

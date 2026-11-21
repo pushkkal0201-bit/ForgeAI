@@ -19,6 +19,8 @@ npm run forgeai:check
 npm run forgegraph:test
 npm run forgeimpact:test
 npm run forgeverify:test
+npm run forgerouter:test
+npm run forgebench:test
 npm run build
 npm run typecheck
 cd packages\cli
@@ -61,6 +63,17 @@ npm run forgeverify -- docs/forgeai/checks.example.json
 ~~~
 
 See the [verification guide](verification.md) for the checked-manifest format, evidence statuses, report storage and security considerations. Only run manifests you trust.
+
+## ForgeRouter and ForgeBench
+
+~~~cmd
+npm run forgerouter -- docs/forgeai/router.example.json
+npm run forgerouter -- docs/forgeai/router.example.json --json
+npm run forgebench -- docs/forgeai/bench.example.json
+npm run forgebench -- docs/forgeai/bench.example.json --json --require-complete
+~~~
+
+Both commands are offline and do not execute a model. The demo figures are **synthetic**, not validated performance. See the [P3 guide](model-evaluation.md) for required evaluation provenance and routing policy safeguards.
 
 ## GitHub Actions
 

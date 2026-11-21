@@ -27,9 +27,9 @@ These components are inherited code; they are not ForgeAI-original implementatio
 
 **ForgeVerify (initial)** takes a trusted JSON manifest of explicit executable checks and requirement links; it executes commands without a shell and records real process results. It does not yet automate code edits, evaluate diff correctness or provide a sandbox. It reports passed, failed, not_run and not_verifiable distinctly.
 
-**ForgeRouter** selects models using policy, evaluated task performance, privacy constraints and measured cost. It must require explicit approval before sending private code to external providers.
+**ForgeRouter (initial)** recommends models using deterministic filtering and scoring of caller-supplied task requirements, privacy policy, context, capabilities, estimated price/latency and quality evidence. It never invokes APIs or reads credentials. Sensitive remote choices require separate approval; runtime integration remains planned.
 
-**ForgeBench** runs fixed repository issues in isolated worktrees and measures test success, regression rate, latency, and cost relative to the unmodified foundation.
+**ForgeBench (initial)** analyzes recorded benchmark observations offline, requiring matched task IDs, pinned Git revisions and check evidence. Missing checks prevent comparisons. It does not run issues or validate evidence authenticity; an isolated worktree task runner is planned.
 
 **ForgeStudio** presents plans, repo-graph context, agent tool traces, diffs and verification evidence, reusing the existing session transport.
 
@@ -45,7 +45,7 @@ flowchart LR
   V --> O["Evidence-linked review"]
 ~~~
 
-ForgeGraph, ForgeImpact and ForgeVerify have initial developer-invoked implementations. Deeper semantic analysis, automatic planning/tool integration and sandboxed verification remain **planned**.
+ForgeGraph, ForgeImpact, ForgeVerify, ForgeRouter and ForgeBench have initial developer-invoked implementations. Deep semantic analysis, live routing, automatic planning/tool integration, sandboxed execution and real baseline evaluations remain **planned**.
 
 ## P0 compatibility decisions
 

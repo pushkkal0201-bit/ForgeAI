@@ -37,6 +37,10 @@ jobs:
         run: npm run forgeimpact:test
       - name: ForgeVerify unit tests
         run: npm run forgeverify:test
+      - name: ForgeRouter unit tests
+        run: npm run forgerouter:test
+      - name: ForgeBench unit tests
+        run: npm run forgebench:test
       - name: Build
         run: npm run build
       - name: Typecheck

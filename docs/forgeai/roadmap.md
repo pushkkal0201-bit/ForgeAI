@@ -44,7 +44,19 @@ The current P2 modules are **developer-invoked tools**, not yet a fully autonomo
 
 ## P3: ForgeRouter and ForgeBench
 
-Policy-constrained model routing with reproducible benchmark tasks.
+- [x] Implement offline model recommendation with strict privacy/capability/context filters
+- [x] Add estimated cost/latency caps and ranking from user-supplied quality observations
+- [x] Implement paired benchmark analysis with fixed task identifiers and Git revisions
+- [x] Derive task outcomes from supplied acceptance/regression check exit codes
+- [x] Report missing evidence, matched-task coverage, cost and timing metrics
+- [x] Add tests, synthetic fixtures, documentation and CI test steps
+- [ ] Verify green P3 tests in GitHub Actions
+- [ ] Integrate ForgeRouter into the agent model invocation path behind explicit permissions
+- [ ] Build a sandboxed benchmark runner that collects real check logs and pinned environments
+- [ ] Import independently validated ForgeBench data into routing quality estimates
+- [ ] Benchmark against the unchanged upstream coding-agent baseline on real issues
+
+**P3 currently provides standalone offline analysis tools, not live adaptive routing or automated SWE-bench execution.** See [model evaluation guide](model-evaluation.md).
 
 **Acceptance criteria:** Compare cost, task completion, regressions and latency against the unchanged coding-agent foundation under matched budgets.
 

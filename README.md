@@ -18,7 +18,7 @@ An AI coding assistant designed to evolve into a repository-aware, verification-
 
 ForgeAI is an independently maintained AI coding-assistant project focused on **deep repository context, reviewable changes, automated validation, and developer control**.
 
-The current codebase uses a substantial existing open-source coding-agent foundation. Existing capabilities are usable as building blocks, while ForgeAI-specific intelligence modules are being designed and developed separately. **ForgeGraph, ForgeImpact and ForgeVerify now have initial local CLI implementations.** GraphRAG, advanced code-impact inference and autonomous verification integration remain future work.
+The current codebase uses a substantial existing open-source coding-agent foundation. Existing capabilities are usable as building blocks, while ForgeAI-specific intelligence modules are being designed and developed separately. **ForgeGraph, ForgeImpact, ForgeVerify, ForgeRouter and ForgeBench now have initial local command-line implementations.** Live model routing, GraphRAG, autonomous verification and real-world benchmark execution remain future work.
 
 ## Built-in foundation capabilities
 
@@ -41,8 +41,8 @@ Some foundation features are experimental, require configuration, or depend on e
 | **ForgeGraph** | TypeScript/JavaScript symbol and relative-import index with impact queries | Initial implementation |
 | **ForgeImpact** | Git changed-file detection, reverse import dependencies and related indexed tests | Initial implementation |
 | **ForgeVerify** | Explicit check manifests, real process results and requirement evidence | Initial implementation |
-| **ForgeRouter** | Policy-aware model selection and cost optimization | Planned |
-| **ForgeBench** | Reproducible engineering task evaluations and comparisons | Planned |
+| **ForgeRouter** | Policy-based offline model recommendation using declared privacy, cost, latency and quality metadata | Initial implementation |
+| **ForgeBench** | Offline paired-task analysis of user-supplied check evidence, cost and duration | Initial implementation |
 | **ForgeStudio** | Engineering dashboard for agent traces and reviewable results | Planned |
 
 ### Target workflow
@@ -74,6 +74,8 @@ npm run forgeai:check
 npm run forgegraph:test
 npm run forgeimpact:test
 npm run forgeverify:test
+npm run forgerouter:test
+npm run forgebench:test
 npm run build
 npm run typecheck
 npm run forgeai
@@ -128,6 +130,24 @@ npm run forgeverify -- docs/forgeai/checks.example.json --json --no-save
 
 See [ForgeImpact & ForgeVerify](docs/forgeai/verification.md) for the evidence schema, limits and commands.
 
+## ForgeRouter and ForgeBench
+
+**ForgeRouter** provides deterministic, privacy-aware **recommendations**, without invoking a model or moving code off-device. It considers local/remote deployment, required capabilities, context capacity, caller-supplied pricing and task evaluation evidence. For sensitive tasks, remote models are excluded by default; opting into remote consideration still requires separate approval before any real use.
+
+~~~cmd
+npm run forgerouter -- docs/forgeai/router.example.json
+npm run forgerouter -- docs/forgeai/router.example.json --json
+~~~
+
+**ForgeBench** analyzes already recorded acceptance/regression check exit codes, costs and durations for matched baseline/candidate tasks. It does not run agents, execute code, authenticate evidence or claim real-world performance from demo data.
+
+~~~cmd
+npm run forgebench -- docs/forgeai/bench.example.json
+npm run forgebench -- docs/forgeai/bench.example.json --json --require-complete
+~~~
+
+The example data is **synthetic** and must not be reported as actual model quality or savings. Read the [P3 engineering guide](docs/forgeai/model-evaluation.md) for safeguards and limitations.
+
 ## Project structure
 
 ~~~text
@@ -139,6 +159,8 @@ docs/forgeai/                  ForgeAI architecture, development, roadmap
 packages/core/forgegraph/       ForgeGraph source, CLI and unit tests
 packages/core/forgeimpact/      Static changed-file impact analysis
 packages/core/forgeverify/      Manifest-driven evidence and requirements
+packages/core/forgerouter/      Offline provider routing recommendations
+packages/core/forgebench/       Evidence-based paired benchmark evaluation
 scripts/forgeai-identity.test.mjs     Repository integrity tests
 .github/workflows/forgeai-foundation.yml   Foundation CI workflow
 ~~~
