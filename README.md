@@ -930,7 +930,6 @@ npm run typecheck
 CI status is specific to each commit. The badges at the top link to actual GitHub workflow results; consult their logs before declaring a check successful.
 
 - [Foundation validation](https://github.com/pushkkal0201-bit/ForgeAI/actions/workflows/forgeai-foundation.yml)
-- [Focused model and benchmark checks](https://github.com/pushkkal0201-bit/ForgeAI/actions/workflows/forgeai-p3-smoke.yml)
 - [All workflow runs](https://github.com/pushkkal0201-bit/ForgeAI/actions)
 
 ---

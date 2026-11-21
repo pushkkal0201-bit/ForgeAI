@@ -35,6 +35,10 @@ test('source license and attribution are preserved', () => {
   assert.match(read('README.md'), /ATTRIBUTION\.md/);
   assert.match(read('assets/forgeai-banner.svg'), /<svg/);
   assert.match(read('assets/forgeai-mark.svg'), /<svg/);
+  for (const name of ['forgeai-engineering-loop.svg', 'forgeai-source-map.svg', 'forgeai-evidence-model.svg']) {
+    assert.match(read('assets/' + name), /<svg/);
+    assert.match(read('README.md'), new RegExp(name.replaceAll('.', '\\.')));
+  }
 });
 
 test('ForgeAI feature documentation references executable tools', () => {
@@ -43,6 +47,7 @@ test('ForgeAI feature documentation references executable tools', () => {
   assert.match(read('README.md'), /ForgeVerify/);
   assert.match(read('README.md'), /ForgeRouter/);
   assert.match(read('README.md'), /ForgeBench/);
+  assert.ok((read('README.md').match(/~~~mermaid/g) || []).length >= 10, 'README should include detailed architecture diagrams');
   assert.match(read('docs/forgeai/forgegraph.md'), /ForgeGraph/);
   assert.match(read('docs/forgeai/verification.md'), /ForgeVerify/);
   const pkg = JSON.parse(read('package.json'));
