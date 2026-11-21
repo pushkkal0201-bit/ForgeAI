@@ -59,10 +59,41 @@ A synthetic dataset **cannot** be used to claim real-world gains. A non-syntheti
 
 The --require-complete flag returns nonzero if the baseline/candidate pair is missing verifiable task outcomes; otherwise processing a valid but unsuccessful dataset is not a tool error.
 
+## Guarded live coding session launch
+
+ForgeRouter now exposes an **opt-in bridge to the existing ForgeAI CLI**, not an independent model API client. It preserves the CLI's authentication and tool-approval behavior. Default execution is a preview.
+
+~~~cmd
+npm run forgerouter:launch -- --config docs/forgeai/router.example.json
+npm run forgerouter:launch -- --config my-models.json --cwd D:\Projects\MyApp --execute
+npm run forgerouter:launch -- --config my-models.json --cwd D:\Projects\MyApp --execute --allow-remote
+~~~
+
+Remote providers require explicit `--allow-remote` consent, even for public prompts. For internal/confidential code, the routing policy must additionally permit a remote candidate, and the caller must also provide `--allow-sensitive-remote`. These flags cannot bypass the existing agent's authentication and tool permission checks.
+
+The model ID must match a model configured in the underlying CLI; the demo fixture contains placeholder model IDs that are not automatically installed. Configurations label models as local or remote using developer-provided metadata: **verify that metadata** because ForgeRouter does not independently audit where a provider processes code.
+
+An optional `--prompt-file` uses stdin and forces plan-only tool mode for a one-shot request; interactive sessions retain the default confirmation mode. Neither mode bypasses the existing runtime's permissions. The bridge currently selects a model at session start, rather than switching the model automatically each turn.
+
+## Reproducible pinned-revision check runner
+
+The opt-in `forgebench:run` tool uses Git worktrees and an existing local Docker image pinned by SHA-256 digest. This runner checks **already-existing** baseline and candidate commits and collects actual subprocess exit codes and bounded logs. It **does not generate patches or run autonomous coding agents**.
+
+~~~cmd
+npm run forgebench:run -- docs/forgeai/bench-run.example.json
+npm run forgebench:run -- my-run-plan.json --execute
+~~~
+
+The provided example manifest is preview-only: the fake commit SHAs and fake image digest must be replaced with real pinned inputs before execution. A real run requires local Docker and a preloaded digest-pinned image. The runner will not pull an image. It checks that both variants descend from the declared base commit, runs identical acceptance/regression checks against temporary worktrees, and writes `.forgeai/bench-runs-<id>.json` evidence.
+
+Docker runs use no network, a read-only container root, dropped Linux capabilities, a nonroot user and resource limits. The temporary worktree bind mount is writable to support tests. **Containers are not a guarantee against malicious code**; use trusted checks and review the manifest before running. The runner refuses an explicitly remote Docker host or custom Docker context.
+
+The evidence files may contain confidential test logs. They remain local and gitignored; inspect them before sharing. The offline comparator cannot authenticate arbitrary supplied reports, so it never automatically authorizes a model-superiority claim.
+
 ## Limitations and safety
 
-- Model routing is advisory; there is no live inference routing, budget enforcement against real API bills, or remote execution.
-- Benchmarking is offline aggregation, not an end-to-end coding-agent task runner.
+- Offline routing is advisory; the opt-in launch bridge can run an existing configured model. In-session adaptive routing and enforceable provider billing limits are not available.
+- Recorded evaluation is offline aggregation; the Docker runner collects check evidence on pinned existing revisions but does not execute autonomous coding agents.
 - Quality entries, prices, latency and evidence references are user supplied; they are not remotely verified.
 - Example inputs are synthetic and not connected to any actual model or benchmark provider.
 - Do not ingest private repository text, API keys or sensitive evidence in public JSON fixtures.

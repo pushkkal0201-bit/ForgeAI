@@ -27,9 +27,9 @@ These components are inherited code; they are not ForgeAI-original implementatio
 
 **ForgeVerify (initial)** takes a trusted JSON manifest of explicit executable checks and requirement links; it executes commands without a shell and records real process results. It does not yet automate code edits, evaluate diff correctness or provide a sandbox. It reports passed, failed, not_run and not_verifiable distinctly.
 
-**ForgeRouter (initial)** recommends models using deterministic filtering and scoring of caller-supplied task requirements, privacy policy, context, capabilities, estimated price/latency and quality evidence. It never invokes APIs or reads credentials. Sensitive remote choices require separate approval; runtime integration remains planned.
+**ForgeRouter (initial)** recommends models using deterministic filtering and scoring of caller-supplied task requirements, privacy policy, context, capabilities, estimated price/latency and quality evidence. It never invokes APIs or reads credentials. An opt-in launch bridge starts the existing CLI with the chosen model and preserves its existing permissions. Sensitive remote choices require explicit flags. Automatic per-turn routing remains planned.
 
-**ForgeBench (initial)** analyzes recorded benchmark observations offline, requiring matched task IDs, pinned Git revisions and check evidence. Missing checks prevent comparisons. It does not run issues or validate evidence authenticity; an isolated worktree task runner is planned.
+**ForgeBench (initial)** analyzes recorded benchmark observations offline, requiring matched task IDs, pinned Git revisions and check evidence. Missing checks prevent comparisons. An opt-in Docker check runner can collect actual check exit codes on pinned Git worktrees, but it does not run autonomous issue-solving agents or independently authenticate external evidence.
 
 **ForgeStudio** presents plans, repo-graph context, agent tool traces, diffs and verification evidence, reusing the existing session transport.
 
