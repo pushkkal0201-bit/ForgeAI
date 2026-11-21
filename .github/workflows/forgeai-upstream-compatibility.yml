@@ -27,7 +27,7 @@ jobs:
           package-manager-cache: false
       - name: Check original entrypoints and ForgeAI modules
         run: node --test scripts/forgeai-upstream-parity.test.mjs
-      - name: Compare all tracked Qwen package source files with pinned snapshot
+      - name: Compare complete Qwen source snapshot and Git file modes
         run: node scripts/check-upstream-source-parity.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}

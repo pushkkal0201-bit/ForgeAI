@@ -6,20 +6,23 @@ ForgeAI maintains a derivative of [Qwen Code](https://github.com/QwenLM/qwen-cod
 
 - Upstream: `QwenLM/qwen-code` on `main`
 - Audited commit: `86d8ada7e1282a65f3a80c6ffbc5b383aa9aba75` (November 21, 2026)
-- Scope: all 23 package directories and their 11,318 tracked source files at the pinned commit
+- Scope: all 15,613 tracked original files (including all 23 package directories) at the pinned commit
 - ForgeAI-specific additions remain separate in `packages/core/forgegraph`, `forgeimpact`, `forgeverify`, `forgerouter`, and `forgebench`.
 
 ## Intentional differences
 
-Five Qwen package files are explicitly allowed to differ because ForgeAI supplies its own CLI identity and associated tests:
+Eight upstream files are explicitly allowed to differ because ForgeAI supplies project identity, documentation, ignore rules and associated CLI tests:
 
+- `.gitignore`
+- `README.md`
+- `package.json`
 - `packages/cli/package.json`
 - `packages/cli/src/ui/components/AppHeader.test.tsx`
 - `packages/cli/src/ui/components/AsciiArt.ts`
 - `packages/cli/src/ui/components/Header.test.tsx`
 - `packages/cli/src/ui/components/Header.tsx`
 
-The `qwen` command entrypoint is intentionally retained alongside the `forgeai` alias. Untracked or intentionally added ForgeAI module files are allowed; missing original package files, unexpected modifications or incorrect upstream Git executable modes are not.
+The `qwen` command entrypoint is intentionally retained alongside the `forgeai` alias. Untracked or intentionally added ForgeAI module files are allowed; missing original source files, unexpected modifications or incorrect upstream Git executable modes are not.
 
 ## Synced source and fixtures
 
@@ -40,7 +43,7 @@ npm run forgerouter:test
 npm run forgebench:test
 ```
 
-The online source comparison uses the public GitHub API, optionally authenticated with `GITHUB_TOKEN`. The GitHub Actions workflow `forgeai-upstream-compatibility.yml` performs both offline entrypoint checks and pinned source-blob comparisons on pull requests.
+The complete 15,613-file online source comparison uses the public GitHub API, optionally authenticated with `GITHUB_TOKEN`. The GitHub Actions workflow `forgeai-upstream-compatibility.yml` performs both offline entrypoint checks and pinned source-blob comparisons on pull requests.
 
 **Source parity is not runtime parity.** Full behavior still depends on provider credentials, permissions, configured experimental features, external services, desktop/browser environment, OS, and passing CLI, Java, SDK, integration, security and packaging tests. A green static source audit must not be reported as end-to-end functionality verified.
 

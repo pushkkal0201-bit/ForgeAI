@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Pin-based source audit: verify no Qwen Code package source files were removed
+ * Pin-based source audit: verify no original Qwen Code source files were removed
  * or silently replaced. This does not establish runtime equivalence.
  */
 import { execFileSync } from 'node:child_process';
@@ -13,6 +13,9 @@ const ROOT = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const UPSTREAM = 'QwenLM/qwen-code';
 const SNAPSHOT = '86d8ada7e1282a65f3a80c6ffbc5b383aa9aba75';
 const INTENTIONAL_OVERRIDES = new Set([
+  '.gitignore',
+  'README.md',
+  'package.json',
   'packages/cli/package.json',
   'packages/cli/src/ui/components/AppHeader.test.tsx',
   'packages/cli/src/ui/components/AsciiArt.ts',
@@ -37,8 +40,8 @@ async function fetchTree(ref) {
   return response.json();
 }
 
-function currentTrackedPackages() {
-  const buffer = execFileSync('git', ['ls-tree', '-r', '-z', 'HEAD', 'packages'], {
+function currentTrackedFiles() {
+  const buffer = execFileSync('git', ['ls-tree', '-r', '-z', 'HEAD'], {
     cwd: ROOT,
     maxBuffer: 32 * 1024 * 1024,
   });
@@ -53,12 +56,9 @@ function currentTrackedPackages() {
 }
 
 async function main() {
-  const root = await fetchTree(SNAPSHOT);
-  const packages = root.tree.find((item) => item.path === 'packages' && item.type === 'tree');
-  if (!packages) throw new Error('Upstream snapshot has no packages tree');
-  const upstream = await fetchTree(packages.sha + '?recursive=1');
+  const upstream = await fetchTree(SNAPSHOT + '?recursive=1');
   if (upstream.truncated) throw new Error('Upstream tree response was truncated; audit cannot pass');
-  const ours = currentTrackedPackages();
+  const ours = currentTrackedFiles();
   const missing = [];
   const unexpectedlyChanged = [];
   const intentional = [];
@@ -66,7 +66,7 @@ async function main() {
 
   const sourceFiles = upstream.tree.filter((item) => item.type === 'blob');
   for (const entry of sourceFiles) {
-    const path = 'packages/' + entry.path;
+    const path = entry.path;
     const actual = ours.get(path);
     if (!actual) {
       missing.push(path);
@@ -77,10 +77,13 @@ async function main() {
   }
 
   console.log('Pinned Qwen source commit: ' + SNAPSHOT);
-  console.log('Upstream package files: ' + sourceFiles.length);
-  console.log('ForgeAI package files: ' + ours.size);
-  console.log('Intentional CLI branding overrides: ' + intentional.length);
-  console.log('Missing upstream package files: ' + missing.length);
+  const upstreamNames = new Set(sourceFiles.map((item) => item.path));
+  const forgeOnlyFiles = [...ours.keys()].filter((path) => !upstreamNames.has(path));
+  console.log('Upstream tracked files: ' + sourceFiles.length);
+  console.log('ForgeAI tracked files: ' + ours.size);
+  console.log('ForgeAI-only additional files: ' + forgeOnlyFiles.length);
+  console.log('Intentional ForgeAI overrides: ' + intentional.length);
+  console.log('Missing upstream source files: ' + missing.length);
   console.log('Unexpected content differences: ' + unexpectedlyChanged.length);
   console.log('Incorrect Git file modes: ' + modeDifferences.length);
   for (const path of [...missing, ...unexpectedlyChanged, ...modeDifferences].slice(0, 40)) {
