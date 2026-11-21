@@ -9,6 +9,7 @@ const SCHEMA_VERSION = 1;
 const SENSITIVITIES = new Set(['public', 'internal', 'confidential']);
 const LOCALITIES = new Set(['local', 'remote']);
 const IDENTIFIER = /^[A-Za-z][A-Za-z0-9_.-]{0,79}$/;
+const MODEL_IDENTIFIER = /^[A-Za-z0-9\[][A-Za-z0-9_.:\/\[\] ()-]{0,127}$/;
 const DEFAULT_WEIGHTS = Object.freeze({ quality: 0.6, cost: 0.25, latency: 0.15 });
 
 function finiteNonnegative(value) {
@@ -39,7 +40,10 @@ function validateTask(task) {
 }
 function validateModel(model) {
   if (!model || typeof model !== 'object') throw new Error('Invalid model');
-  requireId(model.id, 'model.id');
+  // CLI model selectors may include provider prefixes, slashes and Ollama tags.
+  if (typeof model.id !== 'string' || !MODEL_IDENTIFIER.test(model.id) || model.id.trim() !== model.id) {
+    throw new Error('Invalid model.id');
+  }
   requireId(model.provider, 'model.provider');
   if (!LOCALITIES.has(model.locality)) throw new Error('Invalid model locality');
   if (!Number.isSafeInteger(model.contextTokens) || model.contextTokens <= 0) {

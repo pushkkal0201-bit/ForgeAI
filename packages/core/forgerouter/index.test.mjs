@@ -88,3 +88,10 @@ test('invalid evidence, pricing, and duplicate ids are rejected', () => {
     ...local, qualityByTask: { debug: { successRate: 1.2, samples: 1, evidence: 'x' } },
   }] })), /Quality/);
 });
+
+test('accepts configured model selectors with Ollama tags and provider prefixes', () => {
+  const model = { ...local, id: 'ollama/qwen2.5:3b' };
+  const result = selectModel(config({ models: [model] }));
+  assert.equal(result.selected.modelId, 'ollama/qwen2.5:3b');
+  assert.throws(() => selectModel(config({ models: [{ ...local, id: '--yolo' }] })), /model.id/);
+});
