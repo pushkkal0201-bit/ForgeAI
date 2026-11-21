@@ -1,6 +1,6 @@
 # ForgeRouter + ForgeBench — P3 Engineering Guide
 
-ForgeAI P3 introduces two original, local utilities: an offline policy-based model recommender and an offline evaluator of recorded engineering check results. These are **developer-invoked tools**; neither is yet connected to the live agent runtime.
+ForgeAI P3 includes offline model recommendation and benchmark aggregation, plus an opt-in launcher for the existing coding runtime and a Docker-based check runner for pinned Git revisions. All execution remains explicitly developer-invoked; automatic per-turn routing and autonomous coding-agent benchmarks are not implemented.
 
 ## ForgeRouter
 
@@ -25,7 +25,7 @@ npm run forgerouter:test
 
 A quality entry contains successRate (0-1), samples (positive integer), and an evidence string. The runner does not authenticate the claimed quality measurements. The demo values are **synthetic** and must not be represented as a provider benchmark.
 
-Privacy defaults to local-only for internal/confidential tasks. When allowRemoteForSensitive is explicitly enabled, a remote model may be recommended, but the decision includes requiresApproval: true. An external request requires a separate explicit approval and runtime controls; this tool has no mechanism to send data.
+Privacy defaults to local-only for internal/confidential tasks. When allowRemoteForSensitive is explicitly enabled, a remote model may be recommended, but the decision includes requiresApproval: true. The standalone selector sends no data. The separate opt-in launch bridge requires explicit approval before starting a remote model via the existing runtime.
 
 When a task constrains cost or latency, a model lacking the needed estimate is ineligible. Missing quality is not imputed as positive evidence; if requireQualityEvidence is enabled, it is a hard exclusion.
 
@@ -33,7 +33,7 @@ The score is a transparent weighted function of task evidence, cost and latency 
 
 ## ForgeBench
 
-ForgeBench compares recorded observations for a baseline and candidate on the **same declared tasks**. It does not create worktrees, execute tests, call agents, reproduce issues or validate provenance. No results are claimed without supplied observations.
+ForgeBench's offline comparator analyzes recorded observations for a baseline and candidate on the **same declared tasks**. The separate opt-in Docker runner can execute check commands in temporary pinned worktrees, but neither component runs autonomous coding agents or independently authenticates external evidence. No results are claimed without supplied observations.
 
 ### Commands
 
@@ -86,7 +86,7 @@ npm run forgebench:run -- my-run-plan.json --execute
 
 The provided example manifest is preview-only: the fake commit SHAs and fake image digest must be replaced with real pinned inputs before execution. A real run requires local Docker and a preloaded digest-pinned image. The runner will not pull an image. It checks that both variants descend from the declared base commit, runs identical acceptance/regression checks against temporary worktrees, and writes `.forgeai/bench-runs-<id>.json` evidence.
 
-Docker runs use no network, a read-only container root, dropped Linux capabilities, a nonroot user and resource limits. The temporary worktree bind mount is writable to support tests. **Containers are not a guarantee against malicious code**; use trusted checks and review the manifest before running. The runner refuses an explicitly remote Docker host or custom Docker context.
+Docker runs use no network, a read-only container root, dropped Linux capabilities, a nonroot user and resource limits. The temporary worktree bind mount is writable to support tests. **Containers are not a guarantee against malicious code**; use trusted checks and review the manifest before running. The runner verifies that the active Docker endpoint is a local Unix socket or Windows named pipe, including local Docker Desktop contexts.
 
 The evidence files may contain confidential test logs. They remain local and gitignored; inspect them before sharing. The offline comparator cannot authenticate arbitrary supplied reports, so it never automatically authorizes a model-superiority claim.
 
