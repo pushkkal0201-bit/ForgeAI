@@ -1,0 +1,40 @@
+name: ForgeAI Foundation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  foundation:
+    name: Identity, build, typecheck and CLI tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Configure Node.js
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Identity checks
+        run: npm run forgeai:check
+      - name: Install
+        run: corepack pnpm install --frozen-lockfile
+      - name: Build
+        run: npm run build
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Targeted terminal header tests
+        working-directory: packages/cli
+        run: npx vitest run src/ui/components/Header.test.tsx src/ui/components/AppHeader.test.tsx

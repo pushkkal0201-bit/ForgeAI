@@ -1,0 +1,49 @@
+# ForgeAI Development and Validation
+
+## Windows CMD
+
+~~~cmd
+cd /d D:\Projects\ForgeAI
+git pull origin main
+node --version
+corepack enable
+corepack pnpm install --frozen-lockfile
+~~~
+
+Node.js 22+ is required. The repository pins a pnpm version in package.json.
+
+## Validation
+
+~~~cmd
+npm run forgeai:check
+npm run build
+npm run typecheck
+cd packages\cli
+npx vitest run src/ui/components/Header.test.tsx src/ui/components/AppHeader.test.tsx
+cd ..\..
+npm test
+~~~
+
+The identity check only verifies project consistency, not application functionality. Build, typecheck and full tests are separate quality gates.
+
+## Start
+
+~~~cmd
+npm run forgeai
+~~~
+
+For source development:
+
+~~~cmd
+npm run forgeai:dev
+~~~
+
+## GitHub Actions
+
+The workflow in .github/workflows/forgeai-foundation.yml performs foundation identity checks, dependency installation, build, typecheck and targeted CLI tests. Check its real conclusion in the Actions tab; a committed workflow does not imply a green run.
+
+**Inherited workflows:** the source repository contains many original release, scheduled, bot and infrastructure workflows. Review their triggers and permissions before enabling them for the independent ForgeAI repository. Some rely on upstream-only secrets and infrastructure.
+
+## Compatibility and provenance
+
+Internal package names currently keep @qwen-code/* identifiers for backwards compatibility. The qwen executable alias also remains. Preserve LICENSE and ATTRIBUTION.md, and retain file-level original copyright notices.

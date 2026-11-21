@@ -1,0 +1,41 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * ForgeAI-specific repository integrity tests; no external dependencies.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (path) => readFileSync(resolve(root, path), 'utf8');
+
+test('project and CLI metadata use ForgeAI repository', () => {
+  const pkg = JSON.parse(read('package.json'));
+  const cli = JSON.parse(read('packages/cli/package.json'));
+  const url = 'git+https://github.com/pushkkal0201-bit/ForgeAI.git';
+  assert.equal(pkg.repository.url, url);
+  assert.equal(cli.repository.url, url);
+  assert.equal(cli.description, 'ForgeAI CLI');
+  assert.equal(cli.bin.forgeai, cli.bin.qwen);
+  assert.equal(pkg.scripts.forgeai, 'node scripts/start.js');
+});
+
+test('terminal default branding is ForgeAI', () => {
+  assert.match(read('packages/cli/src/ui/components/Header.tsx'), />_ ForgeAI/);
+  assert.match(read('packages/cli/src/ui/components/AsciiArt.ts'), /FORGEAI/);
+});
+
+test('source license and attribution are preserved', () => {
+  assert.match(read('LICENSE'), /Apache License/);
+  assert.match(read('ATTRIBUTION.md'), /QwenLM\/qwen-code/);
+  assert.match(read('README.md'), /Qwen Code/);
+});
+
+test('planned features are not misrepresented as shipped', () => {
+  assert.match(read('docs/forgeai/roadmap.md'), /ForgeGraph/);
+  assert.match(read('README.md'), /Planned/);
+});
