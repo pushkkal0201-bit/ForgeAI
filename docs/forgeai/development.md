@@ -21,6 +21,9 @@ npm run forgeimpact:test
 npm run forgeverify:test
 npm run forgerouter:test
 npm run forgebench:test
+npm run forgerouter:runtime-test
+npm run forgebench:runner-test
+npm run p3:smoke
 npm run build
 npm run typecheck
 cd packages\cli
@@ -74,6 +77,17 @@ npm run forgebench -- docs/forgeai/bench.example.json --json --require-complete
 ~~~
 
 Both commands are offline and do not execute a model. The demo figures are **synthetic**, not validated performance. See the [P3 guide](model-evaluation.md) for required evaluation provenance and routing policy safeguards.
+
+## P3 optional execution (preview first)
+
+~~~cmd
+npm run forgerouter:launch -- --config docs/forgeai/router.example.json
+npm run forgerouter:launch -- --config my-models.json --execute
+npm run forgebench:run -- docs/forgeai/bench-run.example.json
+npm run forgebench:run -- my-run-plan.json --execute
+~~~
+
+The first invocation of each command is only a preview. See [P3 model evaluation](model-evaluation.md) before providing execution or remote-provider consent. Docker and a locally available pinned image are required for check execution.
 
 ## GitHub Actions
 

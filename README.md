@@ -18,7 +18,7 @@ An AI coding assistant designed to evolve into a repository-aware, verification-
 
 ForgeAI is an independently maintained AI coding-assistant project focused on **deep repository context, reviewable changes, automated validation, and developer control**.
 
-The current codebase uses a substantial existing open-source coding-agent foundation. Existing capabilities are usable as building blocks, while ForgeAI-specific intelligence modules are being designed and developed separately. **ForgeGraph, ForgeImpact, ForgeVerify, ForgeRouter and ForgeBench now have initial local command-line implementations.** Live model routing, GraphRAG, autonomous verification and real-world benchmark execution remain future work.
+The current codebase uses a substantial existing open-source coding-agent foundation. Existing capabilities are usable as building blocks, while ForgeAI-specific intelligence modules are being designed and developed separately. **ForgeGraph, ForgeImpact, ForgeVerify, ForgeRouter and ForgeBench have initial command-line implementations.** An opt-in launch bridge and isolated check runner are available; fully adaptive per-turn routing, GraphRAG and autonomous agent benchmarking remain future work.
 
 ## Built-in foundation capabilities
 
@@ -146,7 +146,27 @@ npm run forgebench -- docs/forgeai/bench.example.json
 npm run forgebench -- docs/forgeai/bench.example.json --json --require-complete
 ~~~
 
-The example data is **synthetic** and must not be reported as actual model quality or savings. Read the [P3 engineering guide](docs/forgeai/model-evaluation.md) for safeguards and limitations.
+The example data is **synthetic** and must not be reported as actual model quality or savings.
+
+### Explicit-consent model launch and benchmark checks
+
+ForgeRouter can now **launch the existing coding runtime** with a selected configured model. Launches default to preview-only, require `--execute`, and require separate approval flags for remote providers. Interactive launches retain the existing tool-approval UI; prompt-file launches are plan-only.
+
+~~~cmd
+npm run forgerouter:launch -- --config docs/forgeai/router.example.json
+npm run forgerouter:launch -- --config my-models.json --cwd D:\Projects\MyApp --execute
+~~~
+
+The example model names are synthetic and will not work with a provider until you substitute real configured model IDs. For a remote model, add `--allow-remote`; for sensitive remote tasks, the policy must permit remote use and `--allow-sensitive-remote` must also be supplied. The launcher never bypasses provider authentication or existing permission gates.
+
+ForgeBench can now execute **real checks on already-existing pinned Git revisions** in temporary Git worktrees using a locally available, digest-pinned Docker image. Containers have networking disabled and restricted privileges, but Docker is not an absolute security boundary. The sample runner manifest is for preview only.
+
+~~~cmd
+npm run forgebench:run -- docs/forgeai/bench-run.example.json
+npm run forgebench:run -- my-run-plan.json --execute
+~~~
+
+**This does not generate code patches or autonomously run agents.** See [P3 evaluation guidance](docs/forgeai/model-evaluation.md) for required local image setup, evidence limitations, and safety. Read the [P3 engineering guide](docs/forgeai/model-evaluation.md) for safeguards and limitations.
 
 ## Project structure
 

@@ -51,12 +51,14 @@ The current P2 modules are **developer-invoked tools**, not yet a fully autonomo
 - [x] Report missing evidence, matched-task coverage, cost and timing metrics
 - [x] Add tests, synthetic fixtures, documentation and CI test steps
 - [ ] Verify green P3 tests in GitHub Actions
-- [ ] Integrate ForgeRouter into the agent model invocation path behind explicit permissions
-- [ ] Build a sandboxed benchmark runner that collects real check logs and pinned environments
+- [x] Add explicit-consent ForgeRouter launch bridge to the existing CLI runtime
+- [x] Add digest-pinned, offline Docker check collection on isolated Git worktrees
+- [ ] Implement in-session, per-turn automatic routing with approval policies
+- [ ] Run full autonomous agent tasks in isolated pinned environments and authenticate evidence
 - [ ] Import independently validated ForgeBench data into routing quality estimates
 - [ ] Benchmark against the unchanged upstream coding-agent baseline on real issues
 
-**P3 currently provides standalone offline analysis tools, not live adaptive routing or automated SWE-bench execution.** See [model evaluation guide](model-evaluation.md).
+**P3 now includes offline model recommendations, an opt-in CLI launcher, offline comparison, and Docker-isolated checks on pinned existing revisions. Per-turn adaptive routing and autonomous SWE-bench execution are still not implemented.** See [model evaluation guide](model-evaluation.md).
 
 **Acceptance criteria:** Compare cost, task completion, regressions and latency against the unchanged coding-agent foundation under matched budgets.
 
