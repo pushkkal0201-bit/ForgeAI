@@ -21,7 +21,7 @@ These components are inherited code; they are not ForgeAI-original implementatio
 
 ## Proposed modules and contracts
 
-**ForgeGraph** takes a repository snapshot and produces an incremental symbol/call/dependency index with source locations and commit provenance. Begin with TypeScript and Python; support more languages via parsers.
+**ForgeGraph (initial)** is a local TypeScript/JavaScript AST indexer available through `npm run forgegraph -- ...`. It extracts top-level declarations and relative imports, resolves file dependencies, caches unmodified records and supports reverse-impact queries. Call graphs, language-server cross-references, Python, embeddings and Git-history provenance remain future enhancements.
 
 **ForgeImpact** consumes a proposed diff and the graph to identify impacted APIs, importers, and tests. It must distinguish verified references from inferred relationships.
 
@@ -45,7 +45,7 @@ flowchart LR
   V --> O["Evidence-linked review"]
 ~~~
 
-The ForgeGraph, ForgeImpact and ForgeVerify blocks are **planned**, not yet implemented.
+The initial ForgeGraph index and CLI are implemented. Richer ForgeGraph features, ForgeImpact and ForgeVerify remain **planned**.
 
 ## P0 compatibility decisions
 

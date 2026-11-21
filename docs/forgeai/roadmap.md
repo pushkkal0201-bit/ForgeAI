@@ -13,7 +13,16 @@
 
 ## P1: ForgeGraph
 
-Incremental AST/symbol/dependency graph and hybrid code retrieval.
+- [x] Implement local TS/JS symbol and import indexing
+- [x] Add content-hash-based reuse and reverse dependency queries
+- [x] Add JSON and terminal CLI, agent skill, and unit test suite
+- [ ] Confirm a green ForgeGraph CI run
+- [ ] Add nested symbols, call graphs and tsconfig alias resolution
+- [ ] Add Python and additional language adapters
+- [ ] Implement hybrid semantic retrieval and reranking
+- [ ] Benchmark accuracy against code-search baselines
+
+The implemented scope is narrower than the planned GraphRAG architecture. See the [ForgeGraph guide](forgegraph.md).
 
 **Acceptance criteria:** Ground every retrieved symbol to an actual file/line and evaluate precision/recall against standard code search on a fixed set of repository tasks.
 

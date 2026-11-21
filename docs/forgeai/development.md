@@ -16,6 +16,7 @@ Node.js 22+ is required. The repository pins a pnpm version in package.json.
 
 ~~~cmd
 npm run forgeai:check
+npm run forgegraph:test
 npm run build
 npm run typecheck
 cd packages\cli
@@ -37,6 +38,17 @@ For source development:
 ~~~cmd
 npm run forgeai:dev
 ~~~
+
+## ForgeGraph CLI
+
+~~~cmd
+npm run forgegraph -- index .
+npm run forgegraph -- search buildGraph .
+npm run forgegraph -- impact packages/core/forgegraph/index.mjs .
+npm run forgegraph -- stats . --json
+~~~
+
+The local index is cached in `.forgeai/graph.json` and excluded from Git. See [ForgeGraph](forgegraph.md) for limitations.
 
 ## GitHub Actions
 
