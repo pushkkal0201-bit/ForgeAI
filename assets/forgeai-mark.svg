@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" role="img" aria-labelledby="t">
+<title id="t">ForgeAI identity mark</title><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3bdafa"/><stop offset="1" stop-color="#9df1c5"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1629"/><stop offset="1" stop-color="#152e49"/></linearGradient>
+</defs>
+<rect width="180" height="180" rx="40" fill="url(#b)"/>
+<path d="M90 18 153 54V126L90 162 27 126V54Z" fill="#12304b" stroke="url(#g)" stroke-width="4"/>
+<path d="M90 32 140 61V119L90 148 40 119V61Z" fill="none" stroke="#418e9f" stroke-opacity=".55" stroke-width="2"/>
+<path d="M63 62H119M63 62V121M63 90H108" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="square" stroke-linejoin="round"/>
+<circle cx="119" cy="62" r="6" fill="#9df1c5"/><circle cx="108" cy="90" r="6" fill="#3bdafa"/>
+</svg>

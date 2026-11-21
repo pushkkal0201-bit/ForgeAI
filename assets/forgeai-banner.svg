@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="500" viewBox="0 0 1440 500" role="img" aria-labelledby="title description">
+<title id="title">ForgeAI — engineering intelligence for the entire codebase</title>
+<desc id="description">Dark blue technology banner with ForgeAI branding, glowing cyan and mint lines, a repository intelligence graph, and three capability panels.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#07101e"/><stop offset=".55" stop-color="#0b1a30"/><stop offset="1" stop-color="#101b35"/>
+  </linearGradient>
+  <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#47dafa"/><stop offset=".5" stop-color="#8ceac9"/><stop offset="1" stop-color="#d0f9ea"/>
+  </linearGradient>
+  <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#142c48" stop-opacity=".97"/><stop offset="1" stop-color="#102039" stop-opacity=".98"/>
+  </linearGradient>
+  <radialGradient id="halo"><stop stop-color="#006eab" stop-opacity=".30"/><stop offset="1" stop-color="#006eab" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+    <path d="M44 0H0V44" fill="none" stroke="#325177" stroke-opacity=".17" stroke-width="1"/>
+  </pattern>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1440" height="500" rx="28" fill="url(#bg)"/>
+<rect width="1440" height="500" rx="28" fill="url(#grid)"/>
+<circle cx="1130" cy="240" r="390" fill="url(#halo)"/>
+<circle cx="10" cy="480" r="270" fill="url(#halo)" opacity=".25"/>
+<path d="M0 410C220 322 300 470 520 377S800 320 970 412 1220 460 1440 360" fill="none" stroke="#3ae1ed" stroke-width="1.5" stroke-opacity=".19"/>
+<path d="M0 435C240 345 325 478 550 392S843 334 1012 423 1260 465 1440 380" fill="none" stroke="#7cdbc2" stroke-width="1" stroke-opacity=".1"/>
+<g transform="translate(90 82)">
+  <path d="M67 2 130 38V112L67 148 4 112V38Z" fill="#122b45" stroke="#4fd8e4" stroke-width="3"/>
+  <path d="M67 17 116 45V105L67 132 18 105V45Z" fill="none" stroke="#7be9c9" stroke-opacity=".34"/>
+  <path d="M41 47H98M41 47V105M41 75H83" fill="none" stroke="url(#brand)" stroke-width="11" stroke-linejoin="round" stroke-linecap="square"/>
+  <circle cx="100" cy="47" r="6" fill="#a5f3df"/><circle cx="82" cy="75" r="6" fill="#47dafa"/>
+</g>
+<text x="250" y="161" fill="#ecf6ff" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="77" letter-spacing="-2">FORGE</text>
+<text x="520" y="161" fill="url(#brand)" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="77" letter-spacing="-3">AI</text>
+<rect x="94" y="256" width="65" height="5" rx="3" fill="#55dbe8"/>
+<text x="94" y="231" fill="#a8c9e0" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" letter-spacing="3">AUTONOMOUS SOFTWARE ENGINEERING</text>
+<text x="94" y="305" fill="#f2f9ff" font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="600">Understand the code.</text>
+<text x="94" y="344" fill="#f2f9ff" font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="600">Engineer the change.</text>
+<text x="94" y="383" fill="#7fe6ce" font-family="Segoe UI,Arial,sans-serif" font-size="29" font-weight="700">Verify the result.</text>
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="650" font-size="16" letter-spacing="1">
+ <rect x="94" y="422" width="165" height="40" rx="20" fill="#19344d" stroke="#2d7188"/>
+ <text x="120" y="448" fill="#91e8f5">CODE GRAPH</text>
+ <rect x="270" y="422" width="164" height="40" rx="20" fill="#19344d" stroke="#2d7188"/>
+ <text x="300" y="448" fill="#91e8f5">IMPACT</text>
+ <rect x="445" y="422" width="180" height="40" rx="20" fill="#193c39" stroke="#418d7e"/>
+ <text x="472" y="448" fill="#9cebd4">EVIDENCE</text>
+</g>
+<g opacity=".73" stroke="#4dd4e7" stroke-width="2" fill="none">
+ <path d="M755 116 836 84 900 146 1000 95 1110 136 1190 67 1340 116"/>
+ <path d="M755 116 838 220 900 146 1000 224 1110 136 1260 255 1340 116"/>
+ <path d="M838 220 915 335 1000 224 1122 335 1260 255 1330 360"/>
+ <path d="M1000 95 1000 224 1122 335"/>
+</g>
+<g fill="#122d48" stroke="#5ad3e5" stroke-width="2">
+ <circle cx="755" cy="116" r="8"/><circle cx="836" cy="84" r="9"/><circle cx="900" cy="146" r="9"/>
+ <circle cx="1000" cy="95" r="9"/><circle cx="1110" cy="136" r="9"/><circle cx="1190" cy="67" r="8"/>
+ <circle cx="1340" cy="116" r="9"/><circle cx="838" cy="220" r="8"/><circle cx="1000" cy="224" r="9"/>
+ <circle cx="1260" cy="255" r="9"/><circle cx="915" cy="335" r="8"/><circle cx="1122" cy="335" r="8"/>
+ <circle cx="1330" cy="360" r="8"/>
+</g>
+<g filter="url(#glow)">
+ <circle cx="1000" cy="224" r="7" fill="#83f4ce"/><circle cx="1110" cy="136" r="7" fill="#77d9ff"/>
+ <circle cx="915" cy="335" r="6" fill="#83f4ce"/>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="17">
+ <g transform="translate(790 135)"><rect width="268" height="56" rx="13" fill="url(#card)" stroke="#376e8a"/><circle cx="24" cy="27" r="7" fill="#47dafa"/><text x="42" y="33" fill="#f0f9ff">REPOSITORY CONTEXT</text></g>
+ <g transform="translate(1048 210)"><rect width="280" height="56" rx="13" fill="url(#card)" stroke="#488c86"/><circle cx="24" cy="27" r="7" fill="#84e4bf"/><text x="42" y="33" fill="#effff8">CHANGE INTELLIGENCE</text></g>
+ <g transform="translate(790 360)"><rect width="270" height="56" rx="13" fill="url(#card)" stroke="#4a87a0"/><circle cx="24" cy="27" r="7" fill="#47dafa"/><text x="42" y="33" fill="#f0f9ff">VERIFICATION EVIDENCE</text></g>
+</g>
+<rect x="1" y="1" width="1438" height="498" rx="27" fill="none" stroke="#2b5070" stroke-opacity=".7" stroke-width="2"/>
+</svg>
