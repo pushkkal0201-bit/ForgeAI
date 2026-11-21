@@ -37,14 +37,14 @@ describe('<Header />', () => {
 
   it('renders the ASCII logo on wide terminal', () => {
     const { lastFrame } = render(<Header {...defaultProps} />);
-    expect(lastFrame()).toContain('██╔═══██╗');
+    expect(lastFrame()).toContain('FORGEAI');
   });
 
   it('hides the ASCII logo on narrow terminal', () => {
     useTerminalSizeMock.mockReturnValue({ columns: 60, rows: 24 });
     const { lastFrame } = render(<Header {...defaultProps} />);
-    expect(lastFrame()).not.toContain('██╔═══██╗');
-    expect(lastFrame()).toContain('>_ Qwen Code');
+    expect(lastFrame()).not.toContain('FORGEAI');
+    expect(lastFrame()).toContain('>_ ForgeAI');
   });
 
   it('displays the version number', () => {
@@ -147,7 +147,7 @@ describe('<Header />', () => {
 
     const { lastFrame } = render(<Header {...defaultProps} />);
 
-    expect(lastFrame()).toContain('██╔═══██╗');
+    expect(lastFrame()).toContain('FORGEAI');
   });
 
   it('renders the custom subtitle in place of the blank spacer row', () => {
@@ -160,7 +160,7 @@ describe('<Header />', () => {
     const frame = lastFrame() ?? '';
     expect(frame).toContain('Built-in DataWorks Official Skills');
     // Subtitle sits between the title and the auth line.
-    const titleIdx = frame.indexOf('>_ Qwen Code');
+    const titleIdx = frame.indexOf('>_ ForgeAI');
     const subtitleIdx = frame.indexOf('Built-in DataWorks Official Skills');
     const authIdx = frame.indexOf('Qwen OAuth');
     expect(titleIdx).toBeLessThan(subtitleIdx);
@@ -181,7 +181,7 @@ describe('<Header />', () => {
         />,
       );
       const lines = (ui.lastFrame() ?? '').split('\n');
-      const title = lines.findIndex((line) => line.includes('>_ Qwen Code'));
+      const title = lines.findIndex((line) => line.includes('>_ ForgeAI'));
       const plan = lines.findIndex((line) =>
         line.includes('Qwen Pro | [Qwen Subscription]'),
       );
@@ -198,7 +198,7 @@ describe('<Header />', () => {
     // Title and auth still both render at their usual positions; the
     // spacer between them is just whitespace-padding, so we assert the
     // visible chrome the user sees.
-    expect(frame).toContain('>_ Qwen Code');
+    expect(frame).toContain('>_ ForgeAI');
     expect(frame).toContain('Qwen OAuth');
   });
 
@@ -207,7 +207,7 @@ describe('<Header />', () => {
       <Header {...defaultProps} customBannerTitle="Acme CLI" />,
     );
     expect(lastFrame()).toContain('Acme CLI');
-    expect(lastFrame()).not.toContain('>_ Qwen Code');
+    expect(lastFrame()).not.toContain('>_ ForgeAI');
     // version suffix is still appended
     expect(lastFrame()).toContain('v1.0.0');
   });
@@ -220,7 +220,7 @@ describe('<Header />', () => {
       />,
     );
     expect(lastFrame()).toContain('LARGE_LOGO');
-    expect(lastFrame()).not.toContain('██╔═══██╗');
+    expect(lastFrame()).not.toContain('FORGEAI');
   });
 
   it('falls back to the small tier when the large one does not fit', () => {
@@ -245,7 +245,7 @@ describe('<Header />', () => {
         customAsciiArt={{ small: 'X'.repeat(150), large: 'Y'.repeat(150) }}
       />,
     );
-    expect(lastFrame()).not.toContain('██╔═══██╗');
+    expect(lastFrame()).not.toContain('FORGEAI');
     expect(lastFrame()).not.toContain('X'.repeat(150));
     expect(lastFrame()).not.toContain('Y'.repeat(150));
     // Info panel still renders.
@@ -259,6 +259,6 @@ describe('<Header />', () => {
     // wide enough terminal would show it — the previous test already covers
     // the wide case. This one just confirms the no-custom-art path doesn't
     // incidentally hide the logo.
-    expect(lastFrame()).toContain('>_ Qwen Code');
+    expect(lastFrame()).toContain('>_ ForgeAI');
   });
 });

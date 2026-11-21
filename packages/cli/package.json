@@ -2,16 +2,17 @@
   "name": "@qwen-code/qwen-code",
   "private": true,
   "version": "0.28.3",
-  "description": "Qwen Code",
+  "description": "ForgeAI CLI",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/QwenLM/qwen-code.git"
+    "url": "git+https://github.com/pushkkal0201-bit/ForgeAI.git"
   },
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "qwen": "dist/index.js"
+    "qwen": "dist/index.js",
+    "forgeai": "dist/index.js"
   },
   "exports": {
     ".": {

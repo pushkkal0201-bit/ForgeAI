@@ -206,7 +206,7 @@ describe('<AppHeader />', () => {
 
   it('shows the header with all info when banner is visible', () => {
     const { lastFrame } = renderWithProviders(createMockUIState());
-    expect(lastFrame()).toContain('>_ Qwen Code');
+    expect(lastFrame()).toContain('>_ ForgeAI');
     expect(lastFrame()).toContain('Gemini Pro');
     expect(lastFrame()).toContain('/projects/qwen-code');
   });
@@ -216,8 +216,8 @@ describe('<AppHeader />', () => {
       createMockUIState(),
       createSettings({ hideTips: false, hideBanner: true }),
     );
-    expect(lastFrame()).not.toContain('>_ Qwen Code');
-    expect(lastFrame()).not.toContain('██╔═══██╗');
+    expect(lastFrame()).not.toContain('>_ ForgeAI');
+    expect(lastFrame()).not.toContain('FORGEAI');
   });
 
   it('renders the custom subtitle end-to-end through resolveCustomBanner (replaces the blank spacer between title and auth line)', () => {
@@ -246,9 +246,9 @@ describe('<AppHeader />', () => {
     );
     const frame = lastFrame() ?? '';
     expect(frame).toContain('Acme CLI');
-    expect(frame).not.toContain('>_ Qwen Code');
+    expect(frame).not.toContain('>_ ForgeAI');
     expect(frame).toContain('ACME');
-    // Default Qwen logo must NOT bleed through when the user supplied art.
-    expect(frame).not.toContain('██╔═══██╗');
+    // Default ForgeAI logo must NOT bleed through when the user supplied art.
+    expect(frame).not.toContain('FORGEAI');
   });
 });
