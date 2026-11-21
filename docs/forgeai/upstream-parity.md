@@ -19,7 +19,7 @@ Five Qwen package files are explicitly allowed to differ because ForgeAI supplie
 - `packages/cli/src/ui/components/Header.test.tsx`
 - `packages/cli/src/ui/components/Header.tsx`
 
-The `qwen` command entrypoint is intentionally retained alongside the `forgeai` alias. Untracked or intentionally added ForgeAI module files are allowed; missing original package files or unexpected modifications are not.
+The `qwen` command entrypoint is intentionally retained alongside the `forgeai` alias. Untracked or intentionally added ForgeAI module files are allowed; missing original package files, unexpected modifications or incorrect upstream Git executable modes are not.
 
 ## Synced source and fixtures
 

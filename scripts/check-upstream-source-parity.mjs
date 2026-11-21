@@ -45,9 +45,9 @@ function currentTrackedPackages() {
   const files = new Map();
   for (const entry of buffer.toString('utf8').split('\0')) {
     if (!entry) continue;
-    const match = entry.match(/^[0-7]{6} blob ([0-9a-f]{40})\t(.+)$/);
+    const match = entry.match(/^([0-7]{6}) blob ([0-9a-f]{40})\t(.+)$/);
     if (!match) throw new Error('Unrecognized git tree entry: ' + entry.slice(0, 100));
-    files.set(match[2], match[1]);
+    files.set(match[3], { mode: match[1], sha: match[2] });
   }
   return files;
 }
@@ -62,6 +62,7 @@ async function main() {
   const missing = [];
   const unexpectedlyChanged = [];
   const intentional = [];
+  const modeDifferences = [];
 
   const sourceFiles = upstream.tree.filter((item) => item.type === 'blob');
   for (const entry of sourceFiles) {
@@ -69,9 +70,10 @@ async function main() {
     const actual = ours.get(path);
     if (!actual) {
       missing.push(path);
-    } else if (actual !== entry.sha) {
+    } else if (actual.sha !== entry.sha) {
       (INTENTIONAL_OVERRIDES.has(path) ? intentional : unexpectedlyChanged).push(path);
     }
+    if (actual && actual.mode !== entry.mode) modeDifferences.push(path);
   }
 
   console.log('Pinned Qwen source commit: ' + SNAPSHOT);
@@ -80,11 +82,12 @@ async function main() {
   console.log('Intentional CLI branding overrides: ' + intentional.length);
   console.log('Missing upstream package files: ' + missing.length);
   console.log('Unexpected content differences: ' + unexpectedlyChanged.length);
-  for (const path of [...missing, ...unexpectedlyChanged].slice(0, 40)) {
+  console.log('Incorrect Git file modes: ' + modeDifferences.length);
+  for (const path of [...missing, ...unexpectedlyChanged, ...modeDifferences].slice(0, 40)) {
     console.error('  ' + path);
   }
 
-  if (missing.length || unexpectedlyChanged.length) {
+  if (missing.length || unexpectedlyChanged.length || modeDifferences.length) {
     process.exitCode = 1;
   }
 }
