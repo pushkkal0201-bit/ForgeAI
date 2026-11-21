@@ -4,7 +4,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateRunPlan, dockerArgs, runBenchmarkPlan } from './runner.mjs';
+import { validateRunPlan, dockerArgs, runBenchmarkPlan, isLocalDockerEndpoint } from './runner.mjs';
 
 function fixture() {
   const revision='a'.repeat(40);
@@ -46,4 +46,11 @@ test('Docker checks disable network, privileged capability, and pulls', () => {
 test('refuses manifests missing required regression checks', () => {
   const plan=fixture();plan.tasks[0].checks.pop();
   assert.throws(()=>validateRunPlan(plan),/2-20 checks/);
+});
+
+test('allows local Docker Desktop and Unix sockets but rejects remote contexts', () => {
+  assert.equal(isLocalDockerEndpoint('unix:///var/run/docker.sock'), true);
+  assert.equal(isLocalDockerEndpoint('npipe:////./pipe/dockerDesktopLinuxEngine'), true);
+  assert.equal(isLocalDockerEndpoint('tcp://127.0.0.1:2375'), false);
+  assert.equal(isLocalDockerEndpoint('ssh://build-host'), false);
 });

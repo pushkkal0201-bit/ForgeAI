@@ -63,6 +63,10 @@ export function validateRunPlan(plan) {
   return plan;
 }
 
+export function isLocalDockerEndpoint(endpoint) {
+  return typeof endpoint === 'string' && /^(?:unix:\/\/|npipe:\/\/)/.test(endpoint);
+}
+
 export function dockerArgs(image, checkout, check, containerName) {
   if (!IMAGE.test(image) || !ID.test(check.name) ||
       !Array.isArray(check.argv) || check.argv.length === 0 ||
@@ -170,11 +174,16 @@ export async function runBenchmarkPlan(plan, options = {}) {
     };
   }
 
-  // Never expose a developer worktree to a configured remote Docker daemon.
-  if ((process.env.DOCKER_HOST && !/^(?:unix:\/\/|npipe:\/\/)/.test(process.env.DOCKER_HOST)) ||
-      (process.env.DOCKER_CONTEXT && process.env.DOCKER_CONTEXT !== 'default')) {
-    throw new Error('Remote Docker hosts or custom contexts are not permitted.');
+  // Never expose a worktree to a remote Docker daemon; Docker Desktop may use desktop-linux.
+  if (process.env.DOCKER_HOST && !isLocalDockerEndpoint(process.env.DOCKER_HOST)) {
+    throw new Error('Remote Docker hosts are not permitted.');
   }
+  const context = await capture('docker', ['context', 'inspect', '--format', '{{json .Endpoints.docker.Host}}'],
+    { timeoutMs: 10_000 });
+  if (context.exitCode !== 0) throw new Error('Cannot inspect active Docker context.');
+  let endpoint;
+  try { endpoint = JSON.parse(context.stdout.trim()); } catch { endpoint = null; }
+  if (!isLocalDockerEndpoint(endpoint)) throw new Error('Active Docker context must use a local socket or named pipe.');
   const root = await fs.realpath(path.resolve(plan.repository));
   const top = await git(root, ['rev-parse', '--show-toplevel']);
   if (path.resolve(top) !== path.resolve(root)) throw new Error('Repository must be a Git worktree root.');
