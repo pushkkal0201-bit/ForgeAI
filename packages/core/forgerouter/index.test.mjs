@@ -95,3 +95,18 @@ test('accepts configured model selectors with Ollama tags and provider prefixes'
   assert.equal(result.selected.modelId, 'ollama/qwen2.5:3b');
   assert.throws(() => selectModel(config({ models: [{ ...local, id: '--yolo' }] })), /model.id/);
 });
+
+test('rejects non-string provider identifiers before applying provider policy', () => {
+  assert.throws(() => selectModel(config({
+    models: [{ ...local, provider: [local.provider] }],
+    policy: { blockedProviders: [local.provider] },
+  })), /model.provider/);
+});
+
+test('requires explicit quality evidence even for inherited property names', () => {
+  const task = { ...config().task, kind: 'constructor' };
+  const policy = { requireQualityEvidence: true };
+  assert.equal(selectModel(config({ task, policy })).selected, null);
+  const model = { ...local, qualityByTask: { constructor: local.qualityByTask.debug } };
+  assert.equal(selectModel(config({ task, policy, models: [model] })).selected.modelId, local.id);
+});

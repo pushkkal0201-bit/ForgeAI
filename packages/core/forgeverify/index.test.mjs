@@ -119,3 +119,13 @@ test('times out runaway checks and records failure', async (t) => {
   assert.equal(report.status, 'failed');
   assert.match(report.checks[0].reason, /Timed out/);
 });
+
+test('rejects missing and non-string identifiers before running checks', () => {
+  for (const id of [undefined, null, ['abc']]) {
+    const manifest = { version: 1, checks: [command('abc', '')], requirements: requirement(['abc']) };
+    assert.throws(() => validateManifest({ ...manifest, checks: [command(id, '')] }), /identifier/);
+    assert.throws(() => validateManifest({
+      ...manifest, requirements: [{ ...manifest.requirements[0], id }],
+    }), /unique ids/);
+  }
+});

@@ -91,3 +91,26 @@ test('rejects unverifiable dataset declarations or invalid check exit codes', ()
     ] }],
   })), /Invalid or duplicate recorded check/);
 });
+
+test('a known failure remains visible but cannot hide incomplete evidence', () => {
+  for (const partial of [checks(1, null), [checks(1)[0]], [checks(0, 1)[1]]]) {
+    const data = suite();
+    data.runs[1].checks = partial;
+    const report = evaluateBenchmark(data);
+    assert.equal(report.tasks[1].baseline.status, 'failed');
+    assert.equal(report.comparison.completePairedEvidence, false);
+    assert.equal(report.comparison.completionRateDelta, null);
+  }
+});
+
+test('matched pairs require the same check names and kinds in any order', () => {
+  const data = suite();
+  const candidate = data.runs[2].checks;
+  candidate.reverse();
+  assert.equal(evaluateBenchmark(data).comparison.completePairedEvidence, true);
+  candidate[0].name = 'other';
+  assert.equal(evaluateBenchmark(data).comparison.completePairedEvidence, false);
+  candidate[0].name = 'acceptance-tests';
+  candidate[1].name = 'regression-tests';
+  assert.equal(evaluateBenchmark(data).comparison.completePairedEvidence, false);
+});

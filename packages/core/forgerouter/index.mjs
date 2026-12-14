@@ -20,7 +20,7 @@ function uniqueStrings(value) {
     new Set(value).size === value.length;
 }
 function requireId(value, name) {
-  if (!IDENTIFIER.test(value ?? '')) throw new Error('Invalid ' + name);
+  if (typeof value !== 'string' || !IDENTIFIER.test(value)) throw new Error('Invalid ' + name);
 }
 function validateTask(task) {
   if (!task || typeof task !== 'object') throw new Error('Missing routing task');
@@ -135,7 +135,8 @@ export function selectModel(config) {
     if (task.maxLatencyMs !== undefined &&
         (model.estimatedLatencyMs === undefined ||
          model.estimatedLatencyMs > task.maxLatencyMs)) reasons.push('unknown or over-limit latency');
-    const evaluation = model.qualityByTask?.[task.kind];
+    const evaluation = Object.hasOwn(model.qualityByTask ?? {}, task.kind)
+      ? model.qualityByTask[task.kind] : undefined;
     if (policy.requireQualityEvidence && !evaluation) reasons.push('missing task quality evidence');
     if (reasons.length) {
       rejected.push({ modelId: model.id, reasons });

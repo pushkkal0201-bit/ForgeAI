@@ -32,7 +32,7 @@ export function validateManifest(data) {
   }
   const checkIds = new Set();
   for (const check of data.checks) {
-    if (!check || !ID.test(check.id) || checkIds.has(check.id)) {
+    if (typeof check?.id !== 'string' || !ID.test(check.id) || checkIds.has(check.id)) {
       throw new Error('Invalid or duplicate check identifier.');
     }
     checkIds.add(check.id);
@@ -51,7 +51,7 @@ export function validateManifest(data) {
   }
   const requirementIds = new Set();
   for (const requirement of data.requirements) {
-    if (!requirement || !ID.test(requirement.id) || requirementIds.has(requirement.id) ||
+    if (typeof requirement?.id !== 'string' || !ID.test(requirement.id) || requirementIds.has(requirement.id) ||
         !nonempty(requirement.description) || !Array.isArray(requirement.checks) ||
         !requirement.checks.every((checkId) => typeof checkId === 'string')) {
       throw new Error('Requirements need unique ids, descriptions, and check-id arrays.');
