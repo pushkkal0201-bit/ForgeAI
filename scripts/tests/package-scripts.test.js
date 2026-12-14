@@ -3210,7 +3210,9 @@ describe('package scripts', () => {
         readFileSync(path.join(root, packageDirectory, 'package.json'), 'utf8'),
       );
       expect(packageJson.repository?.url?.replace(/^git\+/, '')).toBe(
-        'https://github.com/QwenLM/qwen-code.git',
+        packageDirectory === 'packages/cli'
+          ? 'https://github.com/pushkkal0201-bit/ForgeAI.git'
+          : 'https://github.com/QwenLM/qwen-code.git',
       );
     }
   });

@@ -310,9 +310,7 @@ describe('OpenTuiBanner', () => {
 });
 
 /**
- * Expected foregrounds read off the ink truecolor capture of this frame
- * (s01-boot-banner/ink/boot.styled.txt), where the wordmark is 36,37,37,37,37,37
- * columns wide and `ink-gradient` samples a fresh ramp per laid-out line.
+ * ForgeAI's wordmark uses a fresh Ink gradient on each line.
  */
 describe('wordmark gradient', () => {
   it('samples each line on its own ramp, as ink’s per-line Transform does', () => {
@@ -320,29 +318,27 @@ describe('wordmark gradient', () => {
       <OpenTuiBanner config={fakeConfig()} settings={fakeSettings()} />,
     );
     const rows = logoRows(container);
-    expect(rows.map((row) => row.length)).toEqual([36, 37, 37, 37, 37, 37]);
+    expect(rows.map((row) => row.length)).toEqual([50, 47, 48, 47, 46, 32]);
 
-    // The 36-column line rebalances its two segments to 17/18, so its middle
-    // stop lands at index 17; the 37-column lines balance to 18/18 and land at
-    // 18. Index 1 therefore differs between the two — a single shared ramp
-    // cannot produce both.
+    // The first line splits 49 intervals into 24 and 25. The second splits
+    // 46 into 23 and 23, so the fourth sample differs between the rows.
     expect(rows[0]!.slice(0, 4)).toEqual([
       '#4796e4',
-      '#4b94e3',
-      '#4e93e1',
-      '#5291e0',
+      '#4a95e3',
+      '#4c94e2',
+      '#4f93e1',
     ]);
-    expect(rows[0]![17]).toBe('#847ace');
+    expect(rows[0]![24]).toBe('#847ace');
     expect(rows[1]!.slice(0, 4)).toEqual([
       '#4796e4',
-      '#4a94e3',
-      '#4e93e2',
-      '#5191e0',
+      '#4a95e3',
+      '#4c94e2',
+      '#4f92e1',
     ]);
-    expect(rows[1]![18]).toBe('#847ace');
+    expect(rows[1]![23]).toBe('#847ace');
   });
 
-  it('reaches the last stop on every line, including the shorter first one', () => {
+  it('reaches the last stop on every line of the ForgeAI wordmark', () => {
     const { container } = render(
       <OpenTuiBanner config={fakeConfig()} settings={fakeSettings()} />,
     );

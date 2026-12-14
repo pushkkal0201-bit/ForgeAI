@@ -32,7 +32,7 @@
  *      still prevents the final ACP write and YOLO needs no second prompt.
  *
  */
-import { spawn, execSync, type ChildProcess } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 import {
   accessSync,
   constants,
@@ -63,6 +63,7 @@ import {
   startFakeOpenAIServer,
   type FakeOpenAIServer,
 } from '../fake-openai-server.js';
+import { countDescendants } from './_daemon-harness.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../..');
@@ -79,10 +80,7 @@ const TOKEN = 'streaming-integ-secret';
 // Match qwen-serve-routes.test.ts.
 const ACP_INITIALIZE_TIMEOUT_MS = 60_000;
 
-// Windows: this suite shells out to `pgrep` / `kill -KILL` to simulate
-// child-process crashes for the SIGKILL → `session_died` test, and those
-// binaries are POSIX-only. A Windows-equivalent (`taskkill`) would need
-// different test scaffolding.
+// The crash-recovery test uses POSIX pgrep to find the daemon's ACP child.
 //
 // Container sandbox (QWEN_SANDBOX=docker/podman): the model side is a fake
 // OpenAI server bound to the host's 127.0.0.1, but under the sandbox the
@@ -692,12 +690,8 @@ describePOSIX('qwen serve — child-crash recovery (real SIGKILL)', () => {
     });
 
     // Find the daemon's direct `--acp` child PID.
-    const childPids = execSync(`pgrep -P ${daemon.pid} -f "qwen.*--acp"`, {
-      encoding: 'utf8',
-    })
-      .trim()
-      .split('\n')
-      .filter(Boolean);
+    if (!daemon.pid) throw new Error('Missing daemon PID');
+    const { acpChildren: childPids } = countDescendants(daemon.pid);
     expect(childPids.length).toBeGreaterThanOrEqual(1);
 
     const ac = new AbortController();
@@ -739,7 +733,7 @@ describePOSIX('qwen serve — child-crash recovery (real SIGKILL)', () => {
     // Kill the child outright.
     for (const pid of childPids) {
       try {
-        execSync(`kill -KILL ${pid}`);
+        process.kill(pid, 'SIGKILL');
       } catch {
         /* already gone */
       }
