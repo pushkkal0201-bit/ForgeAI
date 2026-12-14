@@ -202,7 +202,7 @@ jobs:
         env:
           SAME_REPO: '${{ github.event.pull_request.head.repo.full_name == github.repository }}'
           AUTHOR_ASSOCIATION: '${{ github.event.pull_request.author_association }}'
-          ECS_DISABLED: '${{ github.repository != ''QwenLM/qwen-code'' || vars.MAINTAINER_ECS_RUNNER_DISABLED == ''true'' }}'
+          ECS_DISABLED: "${{ github.repository != 'QwenLM/qwen-code' || vars.MAINTAINER_ECS_RUNNER_DISABLED == 'true' }}"
           # Optional fleet selector: 'hosted' forces github.com-hosted runners,
           # 'arm64' routes to the experimental ARM64 ECS fleet, anything else
           # keeps the x64 ecs-qwen fleet. Empty/unset keeps current behavior.
