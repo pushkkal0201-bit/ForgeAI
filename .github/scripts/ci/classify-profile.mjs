@@ -79,6 +79,7 @@ export const TEST_READ_MARKDOWN = new Set([
   '.qwen/skills/verify-pr/references/android.md',
   '.qwen/skills/verify-pr/references/web-shell.md',
   'AGENTS.md',
+  'ATTRIBUTION.md',
   'CLAUDE.md',
   'integrations/generated-ui/README.md',
   'integrations/generated-ui/skills/generated-ui/SKILL.md',
