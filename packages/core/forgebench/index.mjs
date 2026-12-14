@@ -113,6 +113,15 @@ function assessRun(run) {
   };
 }
 
+function hasCompletePair(baseline, candidate) {
+  if (!baseline || !candidate || baseline.checks.length !== candidate.checks.length) return false;
+  const kinds = new Map(baseline.checks.map(check => [check.name, check.kind]));
+  return baseline.checks.some(check => check.kind === 'acceptance') &&
+    baseline.checks.some(check => check.kind === 'regression') &&
+    baseline.checks.every(check => check.exitCode !== null) &&
+    candidate.checks.every(check => check.exitCode !== null && kinds.get(check.name) === check.kind);
+}
+
 function round(value) {
   return Number(value.toFixed(6));
 }
@@ -168,8 +177,10 @@ export function evaluateBenchmark(dataset) {
   });
   const baseline = summarize('baseline', rows);
   const candidate = summarize('candidate', rows);
-  const isComplete = baseline.verifiableRuns === rows.length &&
-    candidate.verifiableRuns === rows.length;
+  const isComplete = tasks.every(task => hasCompletePair(
+    runByKey.get(task.id + '\0' + dataset.baseline),
+    runByKey.get(task.id + '\0' + dataset.candidate),
+  ));
   const delta = isComplete ? round(candidate.completionRate - baseline.completionRate) : null;
   const comparison = {
     completePairedEvidence: isComplete,
@@ -180,7 +191,7 @@ export function evaluateBenchmark(dataset) {
       round(candidate.meanDurationMs - baseline.meanDurationMs) : null,
     winningClaimAllowed: false,
     explanation: !isComplete ?
-      'Incomplete checks prevent a valid matched-task comparison.' :
+      'Incomplete or mismatched checks prevent a valid matched-task comparison.' :
       dataset.synthetic ?
       'Complete synthetic fixtures are useful for testing the evaluator, not measuring real model quality.' :
       'All task pairs contain recorded checks; results still depend on independently valid evidence and a comparable setup.',
